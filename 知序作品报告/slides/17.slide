@@ -1,0 +1,44 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', padding: 0 }}>
+  <Box style={{ width: '100%', height: '100%', flexDirection: 'column' }}>
+    <Box style={{ height: 72, background: '#1E4FA8', flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', padding: '0 40px' }}>
+      <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 16 }}>
+        <Box style={{ background: '#FFFFFF', borderRadius: 4, padding: '4px 12px' }}><Text style={{ fontSize: 16, color: '#1E4FA8', fontWeight: 'bold' }}>05</Text></Box>
+        <Text style={{ fontSize: 26, color: '#FFFFFF', fontWeight: 'bold' }}>问题与建议（一）：生成质量与答案可信度</Text>
+      </Box>
+      <Text style={{ fontSize: 14, color: '#C7D8F0' }}>问题识别 → 优化措施 → 可行性</Text>
+    </Box>
+    <Box style={{ flex: 1, padding: '18px 40px', flexDirection: 'column', gap: 12 }}>
+      <Box style={{ flex: 1, flexDirection: 'column', gap: 10 }}>
+        {[
+          ['问题 1', '大模型可能生成「看起来对、实则错」的数学题', '手工验算 5 道巅峰档题，4 道参考答案错误；字段漂移（题型/选项结构不符约定）曾是整卷失败主因。',
+           '三层校验链：严格 JSON 契约 → 规范化清洗（normalizeGenerated）→ 数值独立核算（verifier.js 按极限/积分/导数/递推识别并 Simpson 数值验证）。',
+           '已在 27 套件 / 1670 项自动化测试中固化， wrong/broken 判词直接拦截入库。'],
+          ['问题 2', '云端大模型限流导致生成中断或长时间等待', '线上实测 9 次调用 7 次命中限流（quota_rate_limited 与纯文案两种形态），无 code 无状态码。',
+           '统一限流识别（认文案也认错误码）→ Retry-After 冷却倒计时 → 同档降档重试与失败额度分离 → 「改用固定题库」保底交付。',
+           '限流错误直通上层不被吞掉；UI 倒计时结束自动恢复生成按钮。'],
+          ['问题 3', '高难度题评级容易「自报偏高」', '模型自评难度不可信，冲刺/巅峰题若难度不足会浪费学生时间。',
+           '独立评级：评级 prompt 不给自评分，按步数/手法/非标准手法三重门槛定档，低于自报即降档；标签不外溢（评级结果封顶回请求档）。',
+           '评级桩可注入不同档位，门槛改动同步三处测试，防止回归。']
+        ].map((r, i) => (
+          <Box key={i} style={{ flex: 1, flexDirection: 'row', gap: 12, background: i % 2 === 0 ? '#F7F9FC' : '#FFFFFF', border: '1px solid #D6DCE5', borderRadius: 8, padding: '12px 18px' }}>
+            <Box style={{ width: 88, alignItems: 'center', justifyContent: 'center' }}>
+              <Box style={{ width: 72, height: 40, background: '#0E3F8C', borderRadius: 6, alignItems: 'center', justifyContent: 'center' }}><Text style={{ fontSize: 16, color: '#FFFFFF', fontWeight: 'bold' }}>{r[0]}</Text></Box>
+            </Box>
+            <Box style={{ flex: 2, flexDirection: 'column', gap: 4, justifyContent: 'center' }}>
+              <Text style={{ fontSize: 17, fontWeight: 'bold', color: '#0E3F8C' }}>{r[1]}</Text>
+              <Text style={{ fontSize: 13, color: '#4A5568', lineHeight: 1.45 }}>证据：{r[2]}</Text>
+            </Box>
+            <Box style={{ flex: 3, flexDirection: 'column', gap: 4, justifyContent: 'center', borderLeft: '2px solid #D6DCE5', paddingLeft: 14 }}>
+              <Text style={{ fontSize: 14, color: '#1A2230', lineHeight: 1.45 }}>措施：{r[3]}</Text>
+              <Text style={{ fontSize: 13, color: '#1E4FA8', lineHeight: 1.4 }}>可行性：{r[4]}</Text>
+            </Box>
+          </Box>
+        ))}
+      </Box>
+    </Box>
+    <Box style={{ height: 40, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', padding: '0 40px', borderTop: '1px solid #E5E7EB' }}>
+      <Text style={{ fontSize: 14, color: '#8B97A8' }}>知序 · 高数学习室（高数教学 Agent）作品报告</Text>
+      <Text style={{ fontSize: 14, color: '#1E4FA8', fontWeight: 'bold' }}>17 / 22</Text>
+    </Box>
+  </Box>
+</Slide>

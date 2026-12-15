@@ -1,0 +1,43 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', padding: 0 }}>
+  <Box style={{ width: '100%', height: '100%', flexDirection: 'column' }}>
+    <Box style={{ height: 72, background: '#1E4FA8', flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', padding: '0 40px' }}>
+      <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 16 }}>
+        <Box style={{ background: '#FFFFFF', borderRadius: 4, padding: '4px 12px' }}><Text style={{ fontSize: 16, color: '#1E4FA8', fontWeight: 'bold' }}>06</Text></Box>
+        <Text style={{ fontSize: 26, color: '#FFFFFF', fontWeight: 'bold' }}>应用对话界面</Text>
+      </Box>
+      <Text style={{ fontSize: 14, color: '#C7D8F0' }}>线上真实运行截图 · 2026-11-03 实拍</Text>
+    </Box>
+    <Box style={{ flex: 1, padding: '16px 40px', flexDirection: 'row', gap: 16 }}>
+      <Box style={{ flex: 1, flexDirection: 'column', gap: 8 }}>
+        <Box style={{ flexDirection: 'column', gap: 4 }}>
+          <Text style={{ fontSize: 19, fontWeight: 'bold', color: '#0E3F8C' }}>AI 教师对话：分步讲解 + 逐步追问</Text>
+          <Text style={{ fontSize: 12.5, color: '#4A5568', lineHeight: 1.45 }}>按「符号与前提 → 分步推导 → 每步可追问」输出，公式经 KaTeX 渲染。</Text>
+        </Box>
+        <Image src="shots/chat_pane.png" style={{ width: '100%', height: 420, objectFit: 'cover', objectPosition: 'center top', border: '1px solid #D6DCE5', borderRadius: 8 }} />
+        <Box style={{ flexDirection: 'row', gap: 8 }}>
+          {[['步级追问', '每步「就问这一步」'], ['公式渲染', 'KaTeX，可复制'], ['不打断', '练习建议不自动跳转']].map((b, i) => (
+            <Box key={i} style={{ flex: 1, background: '#F0F5FC', borderRadius: 6, padding: '7px 10px', flexDirection: 'column', gap: 1 }}>
+              <Text style={{ fontSize: 12, fontWeight: 'bold', color: '#0E3F8C' }}>{b[0]}</Text>
+              <Text style={{ fontSize: 10.5, color: '#4A5568' }}>{b[1]}</Text>
+            </Box>
+          ))}
+        </Box>
+      </Box>
+      <Box style={{ flex: 1, flexDirection: 'column', gap: 8 }}>
+        <Box style={{ flexDirection: 'column', gap: 4 }}>
+          <Text style={{ fontSize: 19, fontWeight: 'bold', color: '#0E3F8C' }}>函数图像与切线：可视化辅助理解</Text>
+          <Text style={{ fontSize: 12.5, color: '#4A5568', lineHeight: 1.45 }}>拖动平移、滚轮缩放；切线斜率由程序数值估计，并标注其边界。</Text>
+        </Box>
+        <Image src="shots/graph_crop.png" style={{ width: '100%', height: 420, objectFit: 'cover', objectPosition: 'center top', border: '1px solid #D6DCE5', borderRadius: 8 }} />
+        <Box style={{ background: '#F0F5FC', borderRadius: 6, padding: '8px 12px', flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+          <Text style={{ fontSize: 12, fontWeight: 'bold', color: '#0E3F8C' }}>x₀ = 0.5</Text>
+          <Text style={{ fontSize: 11.5, color: '#4A5568', lineHeight: 1.4 }}>f(x₀) = −1.375，f′(x₀) ≈ −2.25（与解析值 −2.25 一致）</Text>
+        </Box>
+      </Box>
+    </Box>
+    <Box style={{ height: 40, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', padding: '0 40px', borderTop: '1px solid #E5E7EB' }}>
+      <Text style={{ fontSize: 14, color: '#8B97A8' }}>知序 · 高数学习室（高数教学 Agent）作品报告</Text>
+      <Text style={{ fontSize: 14, color: '#1E4FA8', fontWeight: 'bold' }}>20 / 22</Text>
+    </Box>
+  </Box>
+</Slide>

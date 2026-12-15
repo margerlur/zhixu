@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>高数挑战卷生成器</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#edf2f5;color:#172633;font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif}
+main{max-width:960px;margin:auto;padding:30px 18px}
+h1{margin:0} p{color:#455b6b}
+form,.tools{display:flex;flex-wrap:wrap;align-items:end;gap:12px;margin:16px 0}
+.field{display:grid;gap:4px}
+input,select,button{font:inherit}
+input:not([type=checkbox]),select,button{padding:6px 10px;border:1px solid #8299a7;border-radius:6px;background:#fff}
+input[type=number]{width:85px} #seed{width:145px}
+button{cursor:pointer} button[type=submit]{background:#145466;color:#fff;border-color:#145466}
+article{margin:12px 0;padding:16px 20px;background:#fff;border-radius:9px}
+h2{font-size:1.05rem;margin:0 0 8px}
+.math-text{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;margin:0}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:3px 0}
+@media print{.katex-display{overflow:visible}}
+.answer{border-top:1px solid #d8e2e8;margin-top:14px;padding-top:12px}
+.answer strong{display:block;margin-bottom:6px;color:#145466}
+@media print{
+  body{background:#fff}.tools,form,#status{display:none}
+  main{padding:0}article{break-inside:avoid;padding:5px 0}
+}
+</style>
+</head>
+<body>
+<main>
+<h1>高数挑战卷生成器</h1>
+<p id="coverage">四档难度 · 按专题批量生成 · 可复现种子</p>
+<form id="form">
+  <label class="field">难度<select id="level"></select></label>
+  <label class="field">专题<select id="subject"></select></label>
+  <label><input type="checkbox" id="contest-only"> 仅竞赛变式</label>
+  <label class="field">题数<input id="count" type="number" min="1" max="100" step="1" value="32" required></label>
+  <label class="field">种子<input id="seed" value="高数-001" maxlength="80" required></label>
+  <button type="submit">生成</button>
+  <button type="button" id="random">随机换卷</button>
+</form>
+<div class="tools">
+  <label><input type="checkbox" id="answers"> 显示答案</label>
+  <button id="exam">下载试题</button>
+  <button id="key">下载答案</button>
+  <button id="json">下载 JSON</button>
+</div>
+<p id="status" role="status"></p>
+<section id="paper" aria-label="试卷"></section>
+<noscript>请在浏览器中启用 JavaScript。</noscript>
+</main>
+<link rel="stylesheet" href="./gaoshu-ai/assets/vendor/katex/katex.min.css">
+<script src="./gaoshu-ai/assets/vendor/katex/katex.min.js"></script>
+<script src="./gaoshu-ai/assets/vendor/katex/contrib/auto-render.min.js"></script>
+<script src="./gaoshu-ai/js/contest-factory.js"></script>
+<script>
+const levels = ["自动分层","基础","进阶","困难","极限"];
+const subjects = ["全部专题","极限与渐近","微分与优化","一元积分",
+  "级数与傅里叶","多元微积分","微分方程","向量分析"];
+
+const bank = [
+  [1,1,"根式极限",r=>{
+    const a=r(1,20),b=r(1,20);
+    return [`求 lim(x→0) [√(${a}+${b}x)−√${a}]/x。`,
+      `有理化约去 x 后，表达式为 ${b}/[√(${a}+${b}x)+√${a}]，极限为 ${b}/(2√${a})。`];
+  }],
+  [1,2,"切线方程",r=>{
+    const a=r(1,12),b=r(1,9),c=r(0,8),t=r(1,5);
+    return [`求 f(x)=${a}x³−${b}x+${c} 在 x=${t} 处的切线方程。`,
+      `f′(x)=${3*a}x²−${b}。点斜式为 y−(${a*t**3-b*t+c})=(${3*a*t*t-b})(x−${t})。`];
+  }],
+  [1,2,"二次函数最值",r=>{
+    const a=r(1,14),b=r(1,14),c=r(0,9);
+    return [`求 f(x)=${a}x²−${b}x+${c} 在实数范围内的最小值及取到的位置。`,
+      `配方：f(x)=a(x−b/(2a))²+c−b²/(4a)。在 x=${b}/${2*a} 处取最小值 ${c}−${b*b}/${4*a}。`];
+  }],
+  [1,3,"换元积分",r=>{
+    const a=r(1,10),b=r(1,12),n=r(1,9);
+    return [`计算 ∫₀¹ x(${a}+${b}x²)^${n} dx。`,
+      `令 u=${a}+${b}x²，du=${2*b}x dx。积分等于 [(${a+b})^${n+1}−${a}^${n+1}]/[${2*b*(n+1)}]。`];
+  }],
+  [1,4,"等比级数",r=>{
+    const a=r(1,16),m=r(1,16);
+    return [`求 Σ_{n=1}^∞ ${a}(${m}/${m+1})^n 的和。`,
+      `公比 q=${m}/${m+1} 在 0 与 1 之间，和为 ${a}q/(1−q)=${a*m}。`];
+  }],
+  [1,5,"梯度与方向导数",r=>{
+    const a=r(1,8),b=r(1,8),u=r(1,5),v=r(1,5);
+    const fx=2*u*v+a*v,fy=u*u+a*u+2*b*v;
+    return [`求 f(x,y)=x²y+${a}xy+${b}y² 在 (${u},${v}) 处沿向量 (3,4) 的方向导数。`,
+      `梯度为 (${fx},${fy})，与单位向量 (3/5,4/5) 点乘得 ${3*fx+4*fy}/5。`];
+  }],
+  [1,6,"分离变量初值问题",r=>{
+    const a=r(1,12),b=r(0,12),d=r(1,8);
+    return [`求 y(t)：y′=−${a}(y−${b})，y(0)=${b+d}。`,
+      `令 z=y−${b}，得 z′=−${a}z，z(0)=${d}。所以 y=${b}+${d}e^(−${a}t)。`];
+  }],
+
+  [2,1,"高阶泰勒消去",r=>{
+    const a=r(1,18),n=r(3,11);
+    return [`求 x→0 时 [ln(1+${a}x)−Σ_{j=1}^{${n-1}} (−1)^(j−1)(${a}x)^j/j]/x^${n} 的极限。`,
+      `展开 ln(1+u) 到第 ${n} 阶。前 ${n-1} 项抵消，极限为 (−1)^${n-1}·${a}^${n}/${n}。`];
+  }],
+  [2,3,"对数矩积分",r=>{
+    const m=r(1,15),n=r(1,9);
+    return [`证明 ∫₀¹ x^${m}(ln x)^${n} dx 收敛，并求精确值。`,
+      `令 x=e^(−t)，积分变为 (−1)^${n}∫₀^∞ t^${n}e^(−${m+1}t)dt。它因指数衰减而收敛，值为 (−1)^${n}·${n}!/(${m+1}^${n+1})。`];
+  }],
+  [2,4,"带对数的交错级数",r=>{
+    const p=r(-1,3)/2,q=r(-20,20)/4;
+    const result=p>1||(p===1&&q>1)?"绝对收敛":
+      p>0||(p===0&&q>0)?"条件收敛":"发散";
+    return [`判定 Σ_{n=2}^∞ (−1)^n/[n^(${p})(ln n)^(${q})] 的收敛类型。`,
+      `结论：${result}。若 p>0，或 p=0 且 q>0，幅度最终递减到零；否则通项不趋零。用积分判别检验绝对收敛：p>1 时收敛，p<1 时发散；p=1 时令 u=ln x，得到仅 q>1 收敛。`];
+  }],
+  [2,5,"椭圆上的约束极值",r=>{
+    const a=r(1,9),b=r(1,9),c=r(1,12),d=r(1,12);
+    return [`在 ${a}x²+${b}y²=1 上求 ${c}x+${d}y 的最大值、最小值及取到点。`,
+      `对 (√a x,√b y) 与 (c/√a,d/√b) 用柯西不等式。设 M=√(${c*c}/${a}+${d*d}/${b})。最大值 M 在 (${c}/(${a}M),${d}/(${b}M)) 取得，最小值 −M 在对径点取得。`];
+  }],
+  [2,7,"斯托克斯公式",r=>{
+    const a=r(1,8),b=r(1,8),p=r(1,5),q=r(1,5),u=r(1,4),v=r(1,4),R=r(1,5);
+    return [`平面 z=1+${p}x+${q}y 上的曲面投影为圆盘 (x−${u})²+(y−${v})²≤${R*R}。求 F=(−${a}y,${a}x,${b}xy) 的边界环流，方向由向上法向诱导。`,
+      `curl F=(bx,−by,2a)。与面积向量 (−p,−q,1) 点乘得 −pbx+qby+2a。投影圆盘内 x,y 的平均值为 ${u},${v}，故环流为 (${2*a-p*b*u+q*b*v})·${R*R}π。`];
+  }],
+  [2,6,"积分因子与共振外力",r=>{
+    const a=r(1,12),m=r(1,10),b=r(-5,8);
+    return [`解 y′+${a}y=t^${m}e^(−${a}t)，y(0)=${b}。`,
+      `乘积分因子 e^(${a}t)，左端成为 (e^(${a}t)y)′。积分后得 y=e^(−${a}t)[${b}+t^${m+1}/(${m+1})]。`];
+  }],
+  [2,3,"反常积分的双端收敛",r=>{
+    const p=r(-8,35)/2,q=r(1,16),ok=p>-1&&p<q-1;
+    return [`判断 ∫₀^∞ x^(${p})/(1+x^${q}) dx 是否收敛。若收敛，用 Beta 函数给出值。`,
+      `分别在零和无穷远与 x^p、x^(p−q) 比较，收敛条件为 −1<p<q−1。${ok?`本题收敛。令 u=x^${q}，得到 B(s,1−s)/${q}，其中 s=(${p}+1)/${q}。`:"本题不满足条件，故发散。"}`];
+  }],
+
+  [3,1,"反常积分的对数奇性",r=>{
+    const n=r(3,12),a=r(1,20);
+    return [`设 F(t)=∫ₐ^∞ e^(−tx)/x^(n+1) dx，a=${a}，n=${n}。当 t→0⁺ 时展开到 t^(n+1) 项，给出余项阶，并解释普通泰勒展开在哪里失效。`,
+      `结果：
+F(t)=Σ_{j=0}^{n−1} (−1)^j a^(j−n)t^j/[j!(n−j)]
+     +(−1)^n t^n[−ln(at)−γ+H_n]/n!
+     +(−1)^n a t^(n+1)/(n+1)!+O(t^(n+2))。
+这里 γ 为欧拉常数，H_n=Σ_{j=1}^n 1/j。前 n−1 次可用支配收敛在零点求导。第 n 阶导数为 (−1)^n E₁(at)，而 E₁(z)=−γ−ln z+z+O(z²)。
+代入积分余项，令 v=tu，再用 ∫₀¹(1−u)^(n−1)ln u du=−H_n/n。出现 t^n ln t，故无法作普通 n 阶泰勒展开。`];
+  }],
+  [3,3,"高阶消去与弗鲁拉尼积分",r=>{
+    const m=r(2,12),n=m+r(1,7),a=r(1,15),b=r(1,12);
+    return [`设 I(b)=∫₀^∞ e^(−ax)(1−e^(−bx))^n/x^(m+1) dx，a=${a}、m=${m}、n=${n}、b>0。证明收敛，求 I(${b}) 的精确值，并求 b→0⁺ 时的前两项。`,
+      `在零点分子为 O(x^n)，在无穷远指数衰减。令 q_j=a+jb、c_j=(−1)^j C(n,j)，则
+I(b)=(−1)^(m+1)Σ_{j=0}^n c_j q_j^m ln q_j/m!。
+分部积分 m 次。因 m<n，有限差分给出 Σ c_j q_j^m=0；逐项减去 e^(−ax)，再用 ∫₀^∞(e^(−qx)−e^(−ax))dx/x=ln(a/q)。在精确式中代 b=${b}。
+令 h(u)=∫₀¹e^(−uv)dv，h(u)^n=1−nu/2+O(u²)，二阶导数在 u≥0 一致有界。写分子为 e^(−ax)(bx)^n h(bx)^n 后逐项积分，得
+I(b)=Γ(n−m)b^n/a^(n−m)−nΓ(n−m+1)b^(n+1)/(2a^(n−m+1))+O(b^(n+2))。`];
+  }],
+  [3,5,"多重积分与单纯形矩",r=>{
+    const d=r(3,10),m=r(2,9),k=r(1,10),a=r(1,5);
+    return [`令 P=x₁⋯x_d。证明 ∫_(0,1)^d (−ln P)^k[ln(x₁/x₂)]^(2m)/(1−P^a) dx 收敛，并用 Hurwitz ζ 函数求值。d=${d}、m=${m}、k=${k}、a=${a}。`,
+      `令 ν=k+2m+d=${k+2*m+d}，答案为 (2m)!(ν−1)!ζ(ν,1/a)/[(2m+d−1)!a^ν]。
+取 y_i=−ln x_i、s=Σy_i、u_i=y_i/s。体积因子为 e^(−s)s^(d−1)，对数差的偶次幂为 s^(2m)(u₂−u₁)^(2m)。
+固定 w=u₁+u₂。对 u₁ 积分得到 w^(2m+1)/(2m+1)，剩余坐标给出 (1−w)^(d−3)/(d−3)!。对 w 用 Beta 积分得单纯形矩 (2m)!/(2m+d−1)!。
+径向积分近零是 O(s^(ν−2))，远端指数衰减。作非负几何展开，逐项积分得到 Γ(ν)Σ_{j≥0}(1+aj)^(−ν)。`];
+  }],
+  [3,6,"高阶常系数方程的共振",r=>{
+    const r0=r(2,6),m=r(3,12),w=r(1,12);
+    return [`设 D=d/dt，r=${r0}、m=${m}、ω=${w}。求 (D²+ω²)^r y=t^m cos(ωt) 的实通解。写出 yₚ=Re[e^(iωt)P(t)]，其中 P 为可被 t^r 整除的复系数多项式，并证明 P 唯一。`,
+      `P(t)=Σ_{j=0}^m (−1)^j C(r+j−1,j)m!t^(m−j+r)/[(m−j+r)!(2iω)^(r+j)]。
+共轭后算子成为 D^r(D+2iω)^r。令 Q=D^rP；在多项式上用有限负二项级数求 (D+2iω)^(−r)t^m，再积分 r 次，令前 r 个泰勒系数为零。
+通解为该特解再加 Σ_{j=0}^{r−1} t^j[A_j cos(ωt)+B_j sin(ωt)]。
+若两个候选之差生成齐次解，记 R=D^r(D+2iω)^r(P₁−P₂)，则 Re[e^(iωt)R(t)]=0。分别令 ωt=kπ 与 π/2+kπ，实部和虚部多项式各有无穷多个零点，故 R=0。利用 (D+2iω)^r 可逆及整除条件，即得 P₁=P₂。`];
+  }],
+  [3,1,"退化端点的拉普拉斯渐近",r=>{
+    const p=r(2,9),q=r(1,9),L=r(4,7);
+    return [`令 J(N)=∫₀¹ exp{−N[x(1−x)]^p}[x(1−x)]^q dx，p=${p}、q=${q}。求 N→∞ 时前 ${L} 项，给出通项和余项阶。`,
+      `J(N)=(2/p)Σ_{j=0}^{${L-1}} C(2j,j)Γ((q+j+1)/p)N^(−(q+j+1)/p)+O(N^(−(q+${L}+1)/p))。
+取 u=x(1−x)，两支合并得 2∫₀^(1/4)e^(−Nu^p)u^q(1−4u)^(−1/2)du。固定 δ∈(0,1/4)，u≥δ 的部分指数小，且端点奇性可积。
+在 [0,δ] 展开根式，截断误差为 O(u^${L})。对保留项延长上限到 ∞，再令 v=Nu^p 得 Γ 系数；对截断误差作同样换元得所需阶。`];
+  }],
+  [3,2,"振荡奇点与高阶可微性",r=>{
+    const d=r(2,7),k=r(2,6),l=r(1,d+1),c=r(1,9);
+    const s=(d+1)*k+l,a=r(1,s+2*c-1),b=s+2*c-a;
+    return [`令 f(0,0)=0，其他点 f(x,y)=x^${a}y^${b}(x²+y²)^(−${c}) sin((x²+y²)^(−${d}/2))。求原点邻域最大的 C^j 阶，并判断 D^j f 在原点是否 Fréchet 可微。`,
+      `最大 j=${k}。D^${k}f 在原点${l===1?"不可微":"可微，导数为零"}。
+写 ρ=√(x²+y²)，振幅为 ρ^s A(θ)，s=${s}。原点外 v 阶导数为 O(ρ^(s−v(d+1)))。对 v≤${k}，差商归纳给出原点各阶导数为零，且该阶指数为正，故连续。
+沿 e=(1,1)/√2，t>0 时 v 阶方向导数主项是 A(e)(−d)^v t^(s−v(d+1))sin(t^(−d)+vπ/2)，其余项至少多 d 次幂。取 v=${k+1}，指数非正，取使正弦分别为 ±1 的两列点排除连续性。
+${l===1?`将 D^${k}f(te) 作用于 k 个 e 后除以 t，所得表达式持续振荡，故不可微。`:`‖D^${k}f(h)‖=O(‖h‖^${l})=o(‖h‖)，故可微且导数为零。`}`];
+  }],
+  [3,4,"无穷乘积与截断误差",r=>{
+    const a=r(2,14),b=a+r(1,16);
+    return [`设 P_N=∏_{n=1}^N [1−${a*a}/(n+${b})²]。求极限 P 的精确值，并用 M=N+${b} 将 P_N/P 展开到 M^(−2) 项。`,
+      `设 a=${a}、b=${b}。因子拆成 (n+b−a)(n+b+a)/(n+b)²，用阶乘约分得 P=b!²/[(b−a)!(b+a)!]，且 P_N/P=∏_{j=1}^a (M+j)/(M+1−j)。
+取对数并展开，利用 Σ_{j=1}^a(2j−1)=a²，得 a²/M−a²/(2M²)+O(M^(−3))。指数化后为 1+a²/M+(a⁴−a²)/(2M²)+O(M^(−3))。`];
+  }],
+  [3,7,"穿孔区域上的环流",r=>{
+    const R=r(3,12),S=r(2,9),c=r(1,9);
+    const offset=()=>{let j;do{j=r(-2*R,2*R);}while(Math.abs(j)===R);return j;};
+    const p=c+offset();let q;do{q=c+offset();}while(q===p);
+    const a=r(1,7),b=r(1,7);
+    const v=a*(Math.abs(p-c)<R?1:0)-b*(Math.abs(q-c)<R?1:0);
+    return [`令 ω_s=[−y dx+(x−s)dy]/[(x−s)²+y²]。沿椭圆 (x,y)=(${c}+${R}cos t,${S}sin t)，0≤t≤2π，求 ${a}ω_(${p})−${b}ω_(${q}) 的积分。说明格林公式应如何使用。`,
+      `答案是 ${2*v}π。每个 ω_s 在奇点 (s,0) 外旋度为零。若 |s−${c}|<${R}，挖掉奇点周围小圆，用格林公式把外边界积分化成逆时针小圆积分 2π。若奇点在外部，积分为零。边界上没有奇点，按系数加权即可。`];
+  }],
+
+  [4,1,"双尺度拉普拉斯法与一致余项",r=>{
+    const p=r(2,20),L=r(3,9);
+    return [`令 I_N(λ)=∫₀¹ exp(−Nx^(2p)−λ√N x^p)/√(1−x) dx，p=${p}。对任意固定 M>0，求 |λ|≤M 时一致成立的前 ${L} 项及余项。再求首项系数在 λ=0 的值及 λ→+∞ 的首项和误差阶。`,
+      `令 h=N^(−1/(2p))、A_j(λ)=∫₀^∞u^j exp(−u^(2p)−λu^p)du。则
+I_N(λ)=Σ_{j=0}^{${L-1}}[C(2j,j)/4^j]A_j(λ)h^(j+1)+O_M(h^${L+1})。
+在 x≤1/2 展开根式，截断误差 O(x^${L})。换元 x=hu 后，指数受 e^(M²/2)exp(−u^(2p)/2) 控制，可一致估计余项并延长上限。x≥1/2 的贡献指数小，根式奇性可积。
+A₀(0)=Γ(1/(2p))/(2p)。λ>0 时令 w=λu^p，并用 |1−e^(−w²/λ²)|≤w²/λ²，得 A₀(λ)=Γ(1/p)/(pλ^(1/p))+O(λ^(−1/p−2))。`];
+  }],
+  [4,3,"合并奇性与两阶对数展开",r=>{
+    const m=r(3,15),c=r(1,13);
+    return [`令 J(ε)=∫₀¹ x^(m−1)(1+cx)/(x+ε)^m dx，m=${m}、c=${c}。求 ε→0⁺ 时的 ln(1/ε)、常数、εln(1/ε) 和 ε 项，证明余项为 O(ε²)。`,
+      `写 J=A_m+cB_m，其中 A_m 的分子为 x^(m−1)，B_m 的为 x^m。
+令 t=x/(x+ε)，得 A_m=ln((1+ε)/ε)−Σ_{j=1}^{m−1}(1+ε)^(−j)/j=ln(1/ε)−H_(m−1)+mε+O(ε²)。
+求导 x^(m+1)/(x+ε)^m 后积分，得 B_m=(1+ε)^(−m)−mεA_(m+1)。代入即得
+J=ln(1/ε)+c−H_(m−1)−cmεln(1/ε)+m[1+c(H_m−1)]ε+O(ε²)。
+H_j=Σ_{k=1}^j 1/k。这里余项只需估计有限个 Taylor 展开。`];
+  }],
+  [4,5,"范德蒙德积分与二阶对数矩",r=>{
+    const d=r(3,11),a=r(2,20);
+    return [`令 W_a(x)=∏_i x_i^(a−1)·∏_{i<j}(x_i−x_j)²，d=${d}。求 a>0 时 Z(a)=∫_(0,1)^d W_a dx 的乘积公式。再求 a=${a} 时，密度 W_a/Z(a) 下 (Σ_i ln x_i)² 的期望，并证明参数求导合法。`,
+      `将范德蒙德乘积写成行列式。展开其平方，逐坐标积分后按两个排列的相对排列重排，得
+Z(a)=d!det[1/(a+i+j)]_{i,j=0}^{d−1}
+=d!∏_{0≤i<j<d}(j−i)²/∏_{i,j=0}^{d−1}(a+i+j)，末步用柯西行列式公式。
+在任意紧区间 a∈[δ,D]⊂(0,∞)，至二阶的被积导数可由 ∏x_i^(δ−1) 乘对数的二次多项式控制，故可在积分号下求导。
+期望为 Z″/Z=(Σ_{i,j}1/(a+i+j))²+Σ_{i,j}1/(a+i+j)²，代 a=${a} 即得。`];
+  }],
+  [4,4,"周期格林核与精确光滑性",r=>{
+    const a=r(2,29)/2,k=r(1,16);
+    return [`设 S(θ)=Σ_{n∈ℤ} e^(inθ)/(n²+a²)²，a=${a}。求 0≤θ≤2π 上的闭式和 S(${k}π/17) 的精确表达。求周期延拓的最大 C^j 阶及第 j+1 阶导数在零点的跳量（右减左）。`,
+      `令 d=π−θ，G=π cosh(ad)/(a sinh(πa))。G 端点值相等，内部 G″=a²G，且 G′(2π⁻)−G′(0⁺)=2π。分部积分两次得其傅里叶系数 1/(n²+a²)。
+对 a 求导得 S=−∂_a G/(2a)，即
+S(θ)=π{[1/a+π coth(πa)]cosh(ad)−d sinh(ad)}/[2a² sinh(πa)]。
+在此式代 θ=${k}π/17。级数对 θ 可逐项求导两次，且 −S″+a²S=G。内部 S‴=a²S′−G′；S′ 连续，G′ 的跳量为 −2π，故 S‴ 的跳量为 2π，最大 j=2。`];
+  }],
+  [4,5,"临界集中核与对数误差",r=>{
+    const d=r(2,10),a=r(2,20);
+    return [`在 ℝ^d 中令 A=diag(a,1,…,1)，d=${d}、a=${a}。设 K_ε(x)=ε²/(ε²+xᵀAx)^((d+2)/2)。对任意三次连续可微且紧支撑的 φ，求 ∫ K_εφ 的常数项和 ε²ln(1/ε) 项，证明余项是 O(ε²)。`,
+      `记 H=D²φ(0)、ω 为单位球面 S^(d−1) 的面积。答案为
+ω/[d√a]·[φ(0)+(ε²ln(1/ε)/2)tr(A^(−1)H)]+O(ε²)。
+换元 x=εA^(−1/2)y 后，核与体积变成 (1+|y|²)^(−(d+2)/2)dy/√a，总质量为 ω/(d√a)。
+减去 φ(0) 后，|y|>1/ε 的贡献为 O(ε²)。内球做二阶 Taylor 展开，线性项奇对称为零；三阶余项由 ε³∫₀^(1/ε) r^(d+2)/(1+r²)^((d+2)/2)dr=O(ε²) 控制。
+二次项用 ∫θ_iθ_j dσ=(ω/d)δ_ij。径向积分 ∫₀^(1/ε) r^(d+1)/(1+r²)^((d+2)/2)dr=ln(1/ε)+O(1)。`];
+  }],
+  [4,6,"奇异摄动边值问题与一致逼近",r=>{
+    const a=r(1,9),b=r(1,9),p=r(2,8),u=r(0,7),v=r(0,7);
+    return [`设 εy″+(a+bx)y′=(a+bx)p x^(p−1)，y(0)=u，y(1)=v。a=${a}、b=${b}、p=${p}、u=${u}、v=${v}。当 ε→0⁺，构造含一阶内外修正的近似，证明在整个 [0,1] 上误差为 O(ε²)。`,
+      `取 Y=x^p+v−1；令 Z′=−Y″/(a+bx)，Z(1)=0。设 z=x/ε、B=u−Y(0)−εZ(0)。近似为
+Y+εZ+B e^(−az)[1−bε(z²+2z/a)/2]。
+先将指数及方括号换成精确齐次层 h(x)=∫_x^1 exp[−(at+bt²/2)/ε]dt /∫₀¹ exp[−(at+bt²/2)/ε]dt。此时两端值精确，残差 ε²Z″。用 Cε²(1−x) 作比较屏障，取 C>‖Z″‖∞/a，由最大值原理得一致误差 O(ε²)。
+再展开 h。令 t=εs，把上限延到 ∞，误差指数小；用 |e^(−bεs²/2)−1+bεs²/2|≤b²ε²s⁴/8 控制余项。对 1、s² 乘 e^(−as) 积分，再除以 z=0 时的积分，得所列近似，且余项对 0≤z≤1/ε 一致为 O(ε²)。`];
+  }]
+];
+
+const originalTemplateCount = bank.length;
+if (window.ContestFactory) {
+  for (const t of ContestFactory.templates) {
+    bank.push([t.tier,t.subject,t.name,r=>{
+      const q=ContestFactory.create(t,r);
+      return [q.prompt,`参考答案：${q.answer}\n\n${q.explanation}`];
+    },t.id]);
+  }
+}
+
+function hash(text) {
+  let h=2166136261;
+  for(let i=0;i<text.length;i++) h=Math.imul(h^text.charCodeAt(i),16777619);
+  return h>>>0;
+}
+
+function makePaper(seed,count,level,subject,contestOnly=false) {
+  if(!seed||!Number.isInteger(count)||count<1||count>100)
+    throw new Error("请填种子，题数须为 1–100 的整数。");
+  let state=hash(`v2|${seed}|${level}|${subject}`);
+  function r(lo,hi) {
+    state=(state+0x9e3779b9)>>>0;
+    let x=Math.imul(state^(state>>>16),0x21f0aaad);
+    x=Math.imul(x^(x>>>15),0x735a2d97);
+    return lo+((x^(x>>>15))>>>0)%(hi-lo+1);
+  }
+  function shuffle(a) {
+    for(let i=a.length-1;i>0;i--){
+      const j=r(0,i);
+      [a[i],a[j]]=[a[j],a[i]];
+    }
+    return a;
+  }
+  const pool=bank.map(([l,s,topic,build,skeleton],i)=>[l,s,topic,build,i+1,skeleton || `v2-${i+1}`])
+    .filter(([l,s,,,,skeleton])=>(!level||l===level)&&(!subject||s===subject)&&(!contestOnly||skeleton.startsWith('cmc')));
+  const groups=[...new Set(pool.map(x=>x[0]))].sort((a,b)=>a-b);
+  if(!groups.length) throw new Error("这个筛选组合没有题型。");
+  const seen=new Set(),items=[];
+  groups.forEach((l,k)=>{
+    const templates=shuffle(pool.filter(x=>x[0]===l));
+    const n=Math.floor(count/groups.length)+(k<count%groups.length?1:0);
+    for(let i=0;i<n;i++){
+      const [,s,topic,build,type,skeleton]=templates[i%templates.length];
+      let question,solution,tries=0;
+      do{
+        if(++tries>5000) throw new Error("可用题目不足，请减少题数。");
+        [question,solution]=build(r);
+      }while(seen.has(question));
+      seen.add(question);
+      items.push({id:`v2-${type}-${hash(question).toString(36)}`,
+        difficulty:levels[l],subject:subjects[s],topic,skeleton,question,solution});
+    }
+  });
+  return {version:2,seed,difficulty:levels[level],subject:subjects[subject],count,items};
+}
+
+const $=id=>document.getElementById(id);
+let sheet;
+$('coverage').textContent = `${bank.length} 类题 · 四档难度 · 按专题批量生成 · 可复现种子` +
+  (bank.length === originalTemplateCount ? '（竞赛扩展未加载）' : `（含 ${bank.length-originalTemplateCount} 类竞赛变式）`);
+levels.forEach((name,i)=>$("level").add(new Option(name,i)));
+
+function syncSubjects() {
+  const level=Number($("level").value),old=Number($("subject").value),contestOnly=$("contest-only").checked;
+  const options=subjects.map((name,i)=>[name,i])
+    .filter(([,i])=>i===0||bank.some(([l,s,,,skeleton])=>(!level||level===l)&&s===i&&(!contestOnly||skeleton)));
+  $("subject").replaceChildren(...options.map(([name,i])=>new Option(name,i)));
+  if(options.some(([,i])=>i===old)) $("subject").value=String(old);
+}
+
+function render() {
+  if(!sheet) return;
+  const frag=document.createDocumentFragment(),show=$("answers").checked;
+  sheet.items.forEach((item,i)=>{
+    const article=document.createElement("article");
+    const title=document.createElement("h2");
+    title.textContent=`第 ${i+1} 题 · ${item.difficulty}`;
+    const question=document.createElement("div");
+    question.className="math-text";
+    question.textContent=item.question;
+    article.append(title,question);
+    if(show){
+      const answer=document.createElement("div");
+      answer.className="answer";
+      const heading=document.createElement("strong");
+      heading.textContent=`答案与解析 · ${item.topic}`;
+      const solution=document.createElement("div");
+      solution.className="math-text";
+      solution.textContent=item.solution;
+      answer.append(heading,solution);
+      article.append(answer);
+    }
+    frag.append(article);
+  });
+  $("paper").replaceChildren(frag);
+  if (typeof window.renderMathInElement === 'function') {
+    renderMathInElement($("paper"), {delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});
+  }
+}
+
+function refresh() {
+  try{
+    sheet=makePaper($("seed").value.trim(),Number($("count").value),
+      Number($("level").value),Number($("subject").value),$("contest-only").checked);
+    $("status").textContent=`已生成 ${sheet.count} 题 · 种子：${sheet.seed}`;
+    render();
+  }catch(e){
+    $("status").textContent=e.message;
+  }
+}
+
+function markdown(withAnswers) {
+  const seed=sheet.seed.replace(/[\\`*_<>]/g,"\\$&");
+  const lines=["# 高数挑战卷"+(withAnswers?" · 答案与解析":""),
+    "",`种子：${seed} · 难度：${sheet.difficulty} · 专题：${sheet.subject}`,""];
+  sheet.items.forEach((item,i)=>{
+    const content = (text) => item.skeleton.startsWith('cmc-') || /^cmc\d/.test(item.skeleton)
+      ? [text, ''] : ['```text', text, '```', ''];
+    lines.push(`## 第 ${i+1} 题 · ${item.difficulty}`, '', ...content(item.question));
+    if(withAnswers) lines.push(`### ${item.topic}`, '', ...content(item.solution));
+  });
+  return lines.join("\n");
+}
+
+function download(name,data,type) {
+  const url=URL.createObjectURL(new Blob([data],{type}));
+  const a=document.createElement("a");
+  a.href=url;a.download=name;
+  document.body.append(a);
+  a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+
+$("form").onsubmit=e=>{e.preventDefault();refresh();};
+$("level").onchange=()=>{syncSubjects();$("form").requestSubmit();};
+$("subject").onchange=()=>$("form").requestSubmit();
+$("contest-only").onchange=()=>{syncSubjects();$("form").requestSubmit();};
+$("answers").onchange=render;
+$("random").onclick=()=>{
+  $("seed").value=Array.from(crypto.getRandomValues(new Uint32Array(2)),x=>x.toString(36)).join("-");
+  $("form").requestSubmit();
+};
+$("exam").onclick=()=>{if(sheet)download("高数试题.md",markdown(false),"text/markdown;charset=utf-8");};
+$("key").onclick=()=>{if(sheet)download("高数答案.md",markdown(true),"text/markdown;charset=utf-8");};
+$("json").onclick=()=>{if(sheet)download("高数题库.json",JSON.stringify(sheet,null,2),"application/json;charset=utf-8");};
+syncSubjects();
+refresh();
+</script>
+</body>
+</html>

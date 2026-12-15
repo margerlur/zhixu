@@ -1,0 +1,62 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', padding: 0 }}>
+  <Box style={{ width: '100%', height: '100%', flexDirection: 'column' }}>
+    <Box style={{ height: 72, background: '#1E4FA8', flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', padding: '0 40px' }}>
+      <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 16 }}>
+        <Box style={{ background: '#FFFFFF', borderRadius: 4, padding: '4px 12px' }}><Text style={{ fontSize: 16, color: '#1E4FA8', fontWeight: 'bold' }}>04</Text></Box>
+        <Text style={{ fontSize: 26, color: '#FFFFFF', fontWeight: 'bold' }}>独特视角 — 四门学科各自解决一层问题</Text>
+      </Box>
+      <Text style={{ fontSize: 14, color: '#C7D8F0' }}>数学 × 教育学 × 计算机科学 × 认知科学</Text>
+    </Box>
+    <Box style={{ flex: 1, padding: '18px 40px', flexDirection: 'column', gap: 14 }}>
+      <Box style={{ flex: 1, flexDirection: 'row', gap: 14 }}>
+        <Box style={{ width: 236, background: '#0E3F8C', borderRadius: 8, padding: '24px 22px', flexDirection: 'column', justifyContent: 'center', gap: 14 }}>
+          <Text style={{ fontSize: 20, color: '#9DB9E8', letterSpacing: 3 }}>CROSS-DISCIPLINARY</Text>
+          <Text style={{ fontSize: 34, color: '#FFFFFF', fontWeight: 'bold', lineHeight: 1.3 }}>高数教学
+            <br />AI Agent</Text>
+          <Box style={{ width: 62, height: 4, background: '#3D7BD9' }} />
+          <Text style={{ fontSize: 16, color: '#C7D8F0', lineHeight: 1.6 }}>不是把四门学科简单拼在一起，而是让每一层约束各管一段、互不越界。</Text>
+          <Text style={{ fontSize: 15, color: '#FFFFFF', fontWeight: 'bold', lineHeight: 1.55 }}>内容严谨
+            <br />讲解有序
+            <br />系统可信
+            <br />呈现可吸收</Text>
+        </Box>
+        <Box style={{ flex: 1, flexDirection: 'column', gap: 14 }}>
+          <Box style={{ flex: 1, flexDirection: 'row', gap: 14 }}>
+            {[['01', '数学', '定义逐项标注条件、单条件反例、等价方法说明；采样不是证明，数值现象不能代替推导。', '保证内容严谨'],
+              ['02', '教育学', '一次只处理一个障碍；提示分级（条件 → 规则 → 完整推导）；掌握状态需要作答证据。', '决定讲解节奏']].map((it, i) => (
+              <Box key={i} style={{ flex: 1, background: '#F7F9FC', border: '1px solid #D6DCE5', borderRadius: 8, padding: '18px 22px', flexDirection: 'column', gap: 8 }}>
+                <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+                  <Text style={{ fontSize: 34, color: '#3D7BD9', fontWeight: 'bold' }}>{it[0]}</Text>
+                  <Text style={{ fontSize: 25, color: '#0E3F8C', fontWeight: 'bold' }}>{it[1]}</Text>
+                </Box>
+                <Text style={{ fontSize: 15, color: '#1A2230', lineHeight: 1.6, flex: 1 }}>{it[2]}</Text>
+                <Text style={{ fontSize: 15, color: '#1E4FA8', fontWeight: 'bold' }}>{it[3]}</Text>
+              </Box>
+            ))}
+          </Box>
+          <Box style={{ flex: 1, flexDirection: 'row', gap: 14 }}>
+            {[['03', '计算机科学', '可审计的规则匹配、云库行级权限与账号隔离、严格 JSON 契约、1670 项自动化测试兜底。', '保证系统可信'],
+              ['04', '认知科学', '降低来回查找的认知成本；错题保留原始选择作为记忆线索；知识卡默认只显示口诀与一句话。', '决定信息密度']].map((it, i) => (
+              <Box key={i} style={{ flex: 1, background: '#F0F5FC', border: '1px solid #D6DCE5', borderRadius: 8, padding: '18px 22px', flexDirection: 'column', gap: 8 }}>
+                <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+                  <Text style={{ fontSize: 34, color: '#3D7BD9', fontWeight: 'bold' }}>{it[0]}</Text>
+                  <Text style={{ fontSize: 25, color: '#0E3F8C', fontWeight: 'bold' }}>{it[1]}</Text>
+                </Box>
+                <Text style={{ fontSize: 15, color: '#1A2230', lineHeight: 1.6, flex: 1 }}>{it[2]}</Text>
+                <Text style={{ fontSize: 15, color: '#1E4FA8', fontWeight: 'bold' }}>{it[3]}</Text>
+              </Box>
+            ))}
+          </Box>
+        </Box>
+      </Box>
+      <Box style={{ height: 60, background: '#FFFFFF', border: '1px solid #D6DCE5', borderRadius: 8, flexDirection: 'row', alignItems: 'center', padding: '0 20px', gap: 16 }}>
+        <Text style={{ fontSize: 17, fontWeight: 'bold', color: '#0E3F8C' }}>融合优势</Text>
+        <Text style={{ fontSize: 15, color: '#1A2230', lineHeight: 1.45 }}>数学防止「讲错」，教育学防止「讲不动」，计算机科学防止「系统不可信」，认知科学防止「看不进去」——四层共同构成可学习、可维护、可审计的产品。</Text>
+      </Box>
+    </Box>
+    <Box style={{ height: 40, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', padding: '0 40px', borderTop: '1px solid #E5E7EB' }}>
+      <Text style={{ fontSize: 14, color: '#8B97A8' }}>知序 · 高数学习室（高数教学 Agent）作品报告</Text>
+      <Text style={{ fontSize: 14, color: '#1E4FA8', fontWeight: 'bold' }}>14 / 22</Text>
+    </Box>
+  </Box>
+</Slide>

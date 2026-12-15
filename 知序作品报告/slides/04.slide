@@ -1,0 +1,49 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', padding: 0 }}>
+  <Box style={{ width: '100%', height: '100%', flexDirection: 'column' }}>
+    <Box style={{ height: 72, background: '#1E4FA8', flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', padding: '0 40px' }}>
+      <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 16 }}>
+        <Box style={{ background: '#FFFFFF', borderRadius: 4, padding: '4px 12px' }}><Text style={{ fontSize: 16, color: '#1E4FA8', fontWeight: 'bold' }}>02</Text></Box>
+        <Text style={{ fontSize: 26, color: '#FFFFFF', fontWeight: 'bold' }}>数据收集与处理 — 数据来源</Text>
+      </Box>
+      <Text style={{ fontSize: 14, color: '#C7D8F0' }}>三类权威外部来源 + 一类一手行为数据</Text>
+    </Box>
+    <Box style={{ flex: 1, padding: '18px 40px', flexDirection: 'column', gap: 14 }}>
+      <Box style={{ flexDirection: 'row', gap: 14, flex: 1 }}>
+        {[['①', 'OpenStax Calculus Volume 1', '官方开放教材（CC BY-NC-SA 4.0）', '导入极限、导数、积分三大主题的可核对定义与定理；三个章节链接保存于知识模块，应用内可点击核对。中文讲解为依据来源改写，不照搬原文。', '权威性：国际主流开放教材　｜　时效性：长期稳定版本'],
+          ['②', '同济大学官方慕课与教材书目', '国内权威课程体系', '作为知识体系的章节顺序与难度梯度参照；以 2 张导航卡形式引入（仅书目与外链），不导入整本教材，不宣称任何机构认证或隶属关系。', '权威性：国内高数主流课程　｜　时效性：按学期持续开课']].map((it, i) => (
+          <Box key={i} style={{ flex: 1, background: '#F7F9FC', border: '1px solid #D6DCE5', borderRadius: 8, padding: '18px 22px', flexDirection: 'column', gap: 8 }}>
+            <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+              <Box style={{ width: 34, height: 34, borderRadius: 6, background: '#1E4FA8', alignItems: 'center', justifyContent: 'center' }}><Text style={{ fontSize: 18, color: '#FFFFFF', fontWeight: 'bold' }}>{it[0]}</Text></Box>
+              <Text style={{ fontSize: 20, fontWeight: 'bold', color: '#0E3F8C' }}>{it[1]}</Text>
+            </Box>
+            <Text style={{ fontSize: 15, fontWeight: 'bold', color: '#3D7BD9' }}>{it[2]}</Text>
+            <Text style={{ fontSize: 15, color: '#1A2230', lineHeight: 1.55, flex: 1 }}>{it[3]}</Text>
+            <Text style={{ fontSize: 13, color: '#4A5568' }}>{it[4]}</Text>
+          </Box>
+        ))}
+      </Box>
+      <Box style={{ flexDirection: 'row', gap: 14, flex: 1 }}>
+        {[['③', '考研与竞赛真题（2026-10 新增）', '近五年考研数学（数一二三）+ 全国大学生数学竞赛', '来自 GitHub LaTeX 真题仓库（TsekaLuk / CHNragdoll）与 kmath.cn 竞赛解析页；用于归纳出题规律与题型结构。真题入库前必须过「损坏过滤 + 范围剔除 + 逐题人工核验」，存疑一律不灌库。', '权威性：真实考试原题　｜　时效性：2021–2025 近五年'],
+          ['④', '一手行为数据（云端事件日志）', '应用服务端 events 表，截至 2026-11-02', '真实使用记录 378 条：提问、作答、出题成败、降档、打卡等 12 类事件，含 30 个账号、122 条对话消息、65 次练习作答。是行为统计与迭代决策的直接依据。', '权威性：一手日志　｜　时效性：实时持续累积']].map((it, i) => (
+          <Box key={i} style={{ flex: 1, background: '#F7F9FC', border: '1px solid #D6DCE5', borderRadius: 8, padding: '18px 22px', flexDirection: 'column', gap: 8 }}>
+            <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+              <Box style={{ width: 34, height: 34, borderRadius: 6, background: '#1E4FA8', alignItems: 'center', justifyContent: 'center' }}><Text style={{ fontSize: 18, color: '#FFFFFF', fontWeight: 'bold' }}>{it[0]}</Text></Box>
+              <Text style={{ fontSize: 20, fontWeight: 'bold', color: '#0E3F8C' }}>{it[1]}</Text>
+            </Box>
+            <Text style={{ fontSize: 15, fontWeight: 'bold', color: '#3D7BD9' }}>{it[2]}</Text>
+            <Text style={{ fontSize: 15, color: '#1A2230', lineHeight: 1.55, flex: 1 }}>{it[3]}</Text>
+            <Text style={{ fontSize: 13, color: '#4A5568' }}>{it[4]}</Text>
+          </Box>
+        ))}
+      </Box>
+      <Box style={{ height: 50, background: '#FFF7E6', border: '1px solid #FFC107', borderRadius: 8, flexDirection: 'row', alignItems: 'center', padding: '0 20px', gap: 12 }}>
+        <Text style={{ fontSize: 16, fontWeight: 'bold', color: '#B07A00' }}>边界说明</Text>
+        <Text style={{ fontSize: 15, color: '#1A2230' }}>外部内容只导入可核对的定义与定理并注明出处；社区真题源存在乱码与答案缺失，未经人工核验的题一律不入库——答案错比没有更糟。</Text>
+      </Box>
+    </Box>
+    <Box style={{ height: 40, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', padding: '0 40px', borderTop: '1px solid #E5E7EB' }}>
+      <Text style={{ fontSize: 14, color: '#8B97A8' }}>知序 · 高数学习室（高数教学 Agent）作品报告</Text>
+      <Text style={{ fontSize: 14, color: '#1E4FA8', fontWeight: 'bold' }}>04 / 22</Text>
+    </Box>
+  </Box>
+</Slide>

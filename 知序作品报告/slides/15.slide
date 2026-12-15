@@ -1,0 +1,51 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', padding: 0 }}>
+  <Box style={{ width: '100%', height: '100%', flexDirection: 'column' }}>
+    <Box style={{ height: 72, background: '#1E4FA8', flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', padding: '0 40px' }}>
+      <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 16 }}>
+        <Box style={{ background: '#FFFFFF', borderRadius: 4, padding: '4px 12px' }}><Text style={{ fontSize: 16, color: '#1E4FA8', fontWeight: 'bold' }}>05</Text></Box>
+        <Text style={{ fontSize: 26, color: '#FFFFFF', fontWeight: 'bold' }}>结果解读（一）：功能证据扎实，边界必须说清</Text>
+      </Box>
+      <Text style={{ fontSize: 14, color: '#C7D8F0' }}>版本 1.15fix13 · 云端真实运行</Text>
+    </Box>
+    <Box style={{ flex: 1, padding: '14px 40px', flexDirection: 'column', gap: 12 }}>
+      <Box style={{ height: 130, flexDirection: 'row', gap: 14 }}>
+        {[['1670', '项自动化测试通过', '27 套件 · 0 失败'], ['155', '道云端题库', '含人工核验真题种子'], ['57', '条出题规律原型卡', '53 项合规断言通过'], ['六档', '难度体系', '基础 → 巅峰 · 六维定档']].map((it, i) => (
+          <Box key={i} style={{ flex: 1, background: '#F0F5FC', border: '1px solid #D6DCE5', borderRadius: 8, padding: '14px 18px', flexDirection: 'column', justifyContent: 'center', gap: 4 }}>
+            <Text style={{ fontSize: 42, fontWeight: 'bold', color: '#1E4FA8' }}>{it[0]}</Text>
+            <Text style={{ fontSize: 17, fontWeight: 'bold', color: '#0E3F8C' }}>{it[1]}</Text>
+            <Text style={{ fontSize: 14, color: '#4A5568' }}>{it[2]}</Text>
+          </Box>
+        ))}
+      </Box>
+      <Box style={{ flex: 1, flexDirection: 'row', gap: 14 }}>
+        <Box style={{ flex: 1, background: '#F7F9FC', border: '1px solid #D6DCE5', borderRadius: 8, padding: '18px 22px', flexDirection: 'column', gap: 10 }}>
+          <Text style={{ fontSize: 22, fontWeight: 'bold', color: '#0E3F8C' }}>这些数字证明了什么</Text>
+          <Text style={{ fontSize: 15, color: '#1A2230', lineHeight: 1.55 }}>· 接线与契约正确：提问走对话链路，出题走严格 JSON 契约，跨账号访问被隔离。
+            <br />· 渲染与判分回归通过：LaTeX 降级、选项判定、错题回流、云端 RPC 判分均有自动化覆盖。
+            <br />· 真实模型链路已验证：真实生成与判分 E2E 跑通；线上版本与本地静态资源逐文件核验一致。
+            <br />· 质量策略可观测：拒绝、失败、降档都有事件记录，能定位每一轮修复是否有效。</Text>
+          <Box style={{ background: '#E8EFF8', borderRadius: 6, padding: '10px 14px' }}>
+            <Text style={{ fontSize: 14, color: '#1E4FA8', fontWeight: 'bold' }}>应用价值：降低资料、题目、错题之间的查找成本；讲解附出处，学习记录可继续。</Text>
+          </Box>
+        </Box>
+        <Box style={{ flex: 1, background: '#FFFFFF', border: '1px solid #D6DCE5', borderRadius: 8, padding: '18px 22px', flexDirection: 'column', gap: 10 }}>
+          <Text style={{ fontSize: 22, fontWeight: 'bold', color: '#0E3F8C' }}>不能据此声称什么</Text>
+          <Text style={{ fontSize: 15, color: '#1A2230', lineHeight: 1.55 }}>· 自动化测试不等于真实模型任意题都正确，也不等于学生成绩提升。
+            <br />· 当前 30 个账号、65 次作答的样本量较小，行为数据只用于发现卡点，不作教学效果因果推断。
+            <br />· 数值核算只覆盖可数值化题型；不可核验的题必须保留「参考答案」与核验状态标识。
+            <br />· 真题入库目前只有少量人工核验种子，不能宣称「近五年真题已全部入库」。</Text>
+          <Box style={{ background: '#FFF7E6', border: '1px solid #FFC107', borderRadius: 6, padding: '10px 14px' }}>
+            <Text style={{ fontSize: 14, color: '#1A2230', lineHeight: 1.5 }}>结果可信度分层：固定题可复算；AI 定制题标注核验状态；函数工具采用有限规则与数值近似，有适用范围。</Text>
+          </Box>
+        </Box>
+      </Box>
+      <Box style={{ height: 44, background: '#0E3F8C', borderRadius: 8, alignItems: 'center', justifyContent: 'center' }}>
+        <Text style={{ fontSize: 16, color: '#FFFFFF', fontWeight: 'bold' }}>结果解释原则：证据能支撑到哪一步，结论就只说到哪一步</Text>
+      </Box>
+    </Box>
+    <Box style={{ height: 40, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', padding: '0 40px', borderTop: '1px solid #E5E7EB' }}>
+      <Text style={{ fontSize: 14, color: '#8B97A8' }}>知序 · 高数学习室（高数教学 Agent）作品报告</Text>
+      <Text style={{ fontSize: 14, color: '#1E4FA8', fontWeight: 'bold' }}>15 / 22</Text>
+    </Box>
+  </Box>
+</Slide>

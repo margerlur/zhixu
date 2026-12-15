@@ -1,0 +1,1193 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light" data-style="aurora">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#f5f8fe" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#060a14" media="(prefers-color-scheme: dark)" />
+<meta name="format-detection" content="telephone=no" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="知序" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<title>知序 · 高数 AI 学习平台 · 极限 · 导数 · 积分</title>
+<meta name="description" content="知序 —— 面向大学高等数学的 AI 学习平台：与 AI 教师分步对话、练习与错题、函数图像探索、拍照识题。" />
+<link rel="stylesheet" href="assets/vendor/katex/katex.min.css" />
+<link rel="stylesheet" href="css/app.css?v=20261214b" />
+<script>
+/* 首屏抢先应用上次用过的明暗/配色，避免页面加载完成后才换色闪一下。
+   没有本地记录时保持 <html> 上的默认值（明亮 · 极光）。 */
+(function () {
+  try {
+    var look = JSON.parse(localStorage.getItem('gaoshu.look') || 'null') || {};
+    if (look.theme === 'dark' || look.theme === 'light') document.documentElement.dataset.theme = look.theme;
+    if (['aurora', 'paper', 'slate'].indexOf(look.style) >= 0) document.documentElement.dataset.style = look.style;
+  } catch (e) {}
+})();
+</script>
+</head>
+<body>
+
+<!-- 落地页跟随光标的柔光层：纯装饰，固定在视口、压在内容之下（z-index:-1）。
+     只在落地页可见且为暗色主题时淡入，位置由 js/ui.js 的 initLanding() 更新。 -->
+<div class="lp-spot" id="lp-spot" aria-hidden="true"></div>
+
+<!-- ============ 登录 ============ -->
+<section id="view-login" class="login-wrap" hidden>
+
+  <!-- ---------- 落地页：登录前的产品首页，可向下翻看介绍 ---------- -->
+  <div class="landing" id="landing">
+    <header class="lp-nav" id="lp-nav">
+      <a class="lp-logo" href="#lp-top"><span class="brand-mark small">∫</span><span>知序</span></a>
+      <nav class="lp-links" aria-label="页面导航">
+        <a href="#lp-features">功能</a><a href="#lp-flow">怎么学</a><a href="#lp-trust">为什么放心</a>
+      </nav>
+      <button type="button" class="icon-btn lp-nav-theme" id="lp-theme-toggle" data-theme-toggle aria-label="切换明暗主题" aria-pressed="false" title="切换明暗主题">◐</button>
+      <button type="button" class="btn btn-ghost lp-nav-reg" data-auth-open="register">注册</button>
+      <button type="button" class="btn btn-primary lp-nav-login" data-auth-open="login">登录</button>
+    </header>
+
+    <div class="lp-hero" id="lp-top">
+      <span class="lp-eyebrow"><b>高数 AI 学习室</b>极限 · 导数 · 积分</span>
+      <h1 class="lp-title">把高数，<br /><span class="lp-accent">拆成能走通的每一步</span></h1>
+      <p class="lp-lead">知序是面向大学高等数学的 AI 学习室。AI 教师一步一步讲解，哪一步没看懂就追问哪一步；讲完配练习，错题自动收进错题本，直到你真正会做。</p>
+      <div class="lp-cta">
+        <button type="button" class="btn btn-primary btn-lg" data-auth-open="login">登录，开始学习 <span aria-hidden="true">→</span></button>
+        <button type="button" class="btn btn-ghost btn-lg" data-auth-open="register">注册新账号</button>
+      </div>
+      <p class="lp-note">手机号或邮箱即可注册 · 电脑、平板、手机都能用</p>
+
+      <!-- 产品示意窗：静态插图，展示「分步讲解」的样子，不是实时数据 -->
+      <div class="lp-stage lp-reveal" aria-hidden="true">
+        <div class="lp-window">
+          <div class="lp-window-top"><i></i><i></i><i></i><span>AI 教师 · 分步讲解</span><em>示意</em></div>
+          <div class="lp-window-body">
+            <div class="lp-q"><b>我</b><p>求极限 lim<sub>x→0</sub> (1 − cos x) / x²</p></div>
+            <div class="lp-steps">
+              <div class="lp-step"><span>步骤 1</span><p>代入 x = 0，分子分母都趋于 0，是 0/0 型未定式。</p></div>
+              <div class="lp-step"><span>步骤 2</span><p>用等价无穷小：x → 0 时，1 − cos x ~ x² / 2。</p></div>
+              <div class="lp-step is-last"><span>步骤 3</span><p>原式 = lim (x²/2) / x² = <b>1/2</b>。</p></div>
+            </div>
+            <div class="lp-chips"><span>这一步为什么能替换？</span><span>换成洛必达法则做一遍</span><span>给我出一道同类题</span></div>
+          </div>
+        </div>
+        <div class="lp-float lp-float-a"><b>∿</b><span>函数图像<br /><small>切线 · 定积分 · 零点</small></span></div>
+        <div class="lp-float lp-float-b"><b>✎</b><span>错题本<br /><small>点一下就能重做</small></span></div>
+      </div>
+    </div>
+
+    <section class="lp-sec" id="lp-features">
+      <div class="lp-sec-head lp-reveal">
+        <span class="lp-kicker">01 · 能做什么</span>
+        <h2>一个学习室，覆盖高数的整条学习链路</h2>
+        <p>从听懂讲解到做对题，再到考前限时自测，用到的工具都在这里。</p>
+      </div>
+      <div class="lp-grid">
+        <article class="lp-card lp-reveal lp-card-wide"><span class="lp-ico">💬</span><h3>AI 教师分步对话</h3><p>每一步讲清依据，哪一步没懂就追问哪一步。回答末尾附带同类练习建议，公式按数学排版显示。</p></article>
+        <article class="lp-card lp-reveal"><span class="lp-ico">✎</span><h3>练习与错题本</h3><p>AI 现场出题，也可以刷固定题库；做错的题自动收进错题本，随时重做。</p></article>
+        <article class="lp-card lp-reveal"><span class="lp-ico">⏱</span><h3>随堂测练</h3><p>按章节组一套限时试卷，交卷后由服务端判分，并给出报告和逐题复盘。</p></article>
+        <article class="lp-card lp-reveal"><span class="lp-ico">∿</span><h3>函数图像</h3><p>输入函数就能画出图像，还能看切线、算定积分、找零点。</p></article>
+        <article class="lp-card lp-reveal"><span class="lp-ico">❏</span><h3>知识卡</h3><p>定义、例题与外部出处整理成卡片，先记一句口诀，需要时再展开细节。</p></article>
+        <article class="lp-card lp-reveal"><span class="lp-ico">📷</span><h3>拍照识题</h3><p>上传题目照片，确认识别结果后直接进入讲解，不用手敲公式。</p></article>
+        <article class="lp-card lp-reveal"><span class="lp-ico">⚡</span><h3>今日充电</h3><p>每天一道小题，30 秒到 2 分钟。做完就算今天来过，答错也算。</p></article>
+        <article class="lp-card lp-reveal"><span class="lp-ico">∑</span><h3>科学计算器</h3><p>支持运算优先级、常量、Ans 和角度制，验算时随手打开。</p></article>
+      </div>
+    </section>
+
+    <section class="lp-sec" id="lp-flow">
+      <div class="lp-sec-head lp-reveal">
+        <span class="lp-kicker">02 · 怎么学</span>
+        <h2>四步，从「看不懂」到「做得对」</h2>
+      </div>
+      <ol class="lp-flow">
+        <li class="lp-reveal"><b>1</b><h3>提出问题</h3><p>打字、点符号栏输入，或者直接拍照。</p></li>
+        <li class="lp-reveal"><b>2</b><h3>分步追问</h3><p>讲解按步骤拆开，卡在哪一步就问哪一步。</p></li>
+        <li class="lp-reveal"><b>3</b><h3>练习巩固</h3><p>按难度练同类题，做完立刻看解析。</p></li>
+        <li class="lp-reveal"><b>4</b><h3>错题复盘</h3><p>错题自动收集，限时测练检验掌握程度。</p></li>
+      </ol>
+    </section>
+
+    <section class="lp-sec" id="lp-trust">
+      <div class="lp-sec-head lp-reveal">
+        <span class="lp-kicker">03 · 为什么放心</span>
+        <h2>不只是「会答」，还要答得对、讲得清</h2>
+      </div>
+      <div class="lp-trust">
+        <article class="lp-reveal"><h3>出题有核算</h3><p>AI 出的题会做数值核算，答案对不上的题不会直接交给你；算不准的也不硬判。</p></article>
+        <article class="lp-reveal"><h3>难度分六档</h3><p>从基础、巩固到冲刺、巅峰共六档，按自己的阶段选题，循序渐进。</p></article>
+        <article class="lp-reveal"><h3>测练公平</h3><p>限时测练在服务端判分，作答过程中不会提前显示答案。</p></article>
+      </div>
+    </section>
+
+    <section class="lp-final lp-reveal">
+      <h2>从今天的第一道题开始</h2>
+      <p>登录后先做一道「今日充电」，两分钟就能看到知序是怎么讲题的。</p>
+      <div class="lp-cta">
+        <button type="button" class="btn btn-primary btn-lg" data-auth-open="login">登录 <span aria-hidden="true">→</span></button>
+        <button type="button" class="btn btn-ghost btn-lg" data-auth-open="register">注册新账号</button>
+      </div>
+    </section>
+
+    <footer class="lp-foot"><span class="brand-mark small">∫</span>知序 · 高数 AI 学习室<span class="muted">极限 · 导数 · 积分</span></footer>
+  </div>
+
+  <!-- ---------- 登录 / 注册：点击「登录」「注册」后进入 ---------- -->
+  <div class="auth" id="auth-page" hidden>
+    <aside class="auth-side">
+      <button type="button" class="auth-back" data-auth-back>← 返回首页</button>
+      <div class="auth-side-main">
+        <!-- 开始界面：积分符号小助手躲在「学」字后面向屏幕招手 -->
+        <div class="hero-scene" title="小助手 ∫ 在「学」字后面向你招手">
+          <div class="hero-mascot">
+            <svg class="mascot" viewBox="0 0 140 160" role="img" aria-label="积分符号小助手在招手">
+              <defs>
+                <linearGradient id="mascot-grad" x1="0" y1="0" x2="1" y2="1">
+                  <stop class="mg1" offset="0" />
+                  <stop class="mg2" offset="1" />
+                </linearGradient>
+              </defs>
+              <!-- 手脚画在身体下面 -->
+              <g class="mascot-limbs">
+                <path class="limb" d="M50 84 L24 76" />
+                <circle class="hand" cx="21" cy="74" r="5.5" />
+                <path class="limb" d="M52 114 L44 140" />
+                <ellipse class="foot" cx="40" cy="145" rx="10" ry="5.5" />
+                <path class="limb" d="M62 114 L76 140" />
+                <ellipse class="foot" cx="80" cy="145" rx="10" ry="5.5" />
+              </g>
+              <!-- 身体就是一个积分符号 -->
+              <path class="mascot-body"
+                    d="M88 34 C 78 20, 62 26, 62 44 L 62 96 C 62 114, 46 120, 34 110"
+                    fill="none" stroke="url(#mascot-grad)" stroke-width="26" stroke-linecap="round" />
+              <!-- 招手的那只手 -->
+              <g class="wave-arm">
+                <path class="limb" d="M74 84 L100 52" />
+                <circle class="hand" cx="103" cy="48" r="6.5" />
+              </g>
+              <!-- 脸 -->
+              <g class="mascot-face">
+                <ellipse class="eye" cx="56" cy="72" rx="4.6" ry="5.6" />
+                <ellipse class="eye" cx="72" cy="72" rx="4.6" ry="5.6" />
+                <path class="mouth" d="M60 84 q5.5 6 11 0" />
+              </g>
+            </svg>
+          </div>
+          <div class="hero-glyph">学</div>
+        </div>
+        <h2>欢迎来到知序</h2>
+        <p>登录后继续上次的对话、练习与错题。</p>
+        <ul class="auth-points">
+          <li>分步讲解，哪一步不懂问哪一步</li>
+          <li>错题自动收集，随时重做</li>
+          <li>限时测练，服务端判分</li>
+        </ul>
+      </div>
+    </aside>
+
+    <div class="auth-main">
+      <div class="login-card" id="auth-card" data-mode="login">
+        <div class="tabs auth-switch" role="tablist" aria-label="登录或注册">
+          <button type="button" class="tab is-active" data-auth-mode="login" role="tab" aria-selected="true">登录</button>
+          <button type="button" class="tab" data-auth-mode="register" role="tab" aria-selected="false">注册</button>
+        </div>
+
+      <div class="brand">
+        <div class="brand-mark">∫</div>
+        <div>
+          <h1>知序</h1>
+          <p class="muted">高数 AI 学习平台　极限 · 导数 · 积分　分步讲解，逐步追问</p>
+        </div>
+      </div>
+
+      <div id="login-error" class="alert alert-danger" hidden></div>
+      <div id="login-notice" class="alert alert-info" hidden></div>
+
+      <div class="auth-reg-hint auth-only-register">
+        <strong>用手机号或邮箱注册</strong>
+        <p class="hint small">收验证码即可完成注册，新账号自动成为学生账号；注册后会弹窗设置登录密码。</p>
+      </div>
+
+      <div class="quick-login auth-only-login">
+        <div class="quick-head">
+          <strong>账号密码登录</strong>
+          <span class="badge">评审 / 演示入口</span>
+        </div>
+        <p class="hint small">直接输入账号与密码即可进入，无需注册。账号可以是邮箱，也可以是已设过密码的手机号。</p>
+        <input id="quick-email" type="text" autocomplete="username" placeholder="账号（邮箱或手机号）" />
+        <input id="quick-password" type="password" autocomplete="current-password" placeholder="密码" />
+        <button type="button" id="quick-login" class="btn btn-primary btn-block">登 录</button>
+        <p class="field-error" id="quick-error" hidden></p>
+        <details class="quick-help">
+          <summary>演示账号从哪里来？</summary>
+          <ol class="small">
+            <li>点下面的「邮箱」标签，填邮箱 + 想设的密码（至少 6 位），点「获取验证码」，用收到的验证码完成注册。一次性操作，约 1 分钟。</li>
+            <li>用这个账号登录后进入「设置」，在「演示入口」里填入邮箱和密码，点「保存为演示账号」。</li>
+            <li>把邮箱和密码写进作品说明交给评审即可。出于安全考虑，本页<strong>不会显示、也不会提供「一键进入」</strong>。</li>
+          </ol>
+          <p class="hint small">平台不支持用户名登录和匿名登录，所以可分享的账号密码只能是「邮箱 + 密码」（或设过密码的手机号）。</p>
+        </details>
+      </div>
+
+      <!-- 登录模式：已取消验证码登录，只保留账号密码直登 + 微信 -->
+      <div class="auth-wechat auth-only-login">
+        <div class="login-sep"><span>或使用微信登录</span></div>
+        <div id="wechat-inside" class="alert alert-info" hidden></div>
+        <button type="button" id="wechat-login" class="btn btn-ghost btn-block">微信扫码登录</button>
+        <div id="wechat-mobile" class="mobile-wechat" hidden>
+          <p class="hint small"><b>手机上：</b>微信登录必须在微信里完成授权，按这三步走即可。</p>
+          <ol class="small">
+            <li>点下面「复制本页链接」。</li>
+            <li>打开微信，把链接粘贴给「文件传输助手」或任意聊天窗口。</li>
+            <li>在微信里点开该链接，再点「微信登录」——页面会显示「在微信中轻触允许即可登录」，点一下允许就完成了。</li>
+          </ol>
+          <div class="filter-row">
+            <button type="button" class="btn btn-ghost" id="wechat-copy">复制本页链接</button>
+            <button type="button" class="btn btn-ghost" id="wechat-open">尝试打开微信 App</button>
+          </div>
+          <p class="hint small">不方便在微信里打开时，也可以在电脑上用「账号 + 密码」登录。</p>
+        </div>
+      </div>
+
+      <!-- 注册模式：手机号 / 邮箱收验证码注册，密码在进入后由弹窗设置 -->
+      <div class="tabs auth-only-register" role="tablist">
+        <button type="button" class="tab is-active" data-login-tab="phone" role="tab">手机号</button>
+        <button type="button" class="tab" data-login-tab="email" role="tab">邮箱</button>
+      </div>
+
+      <form id="form-phone" class="login-form auth-only-register" novalidate>
+        <label for="phone-input">手机号</label>
+        <input id="phone-input" type="tel" inputmode="numeric" autocomplete="tel" maxlength="11" placeholder="请输入 11 位手机号" />
+        <p class="field-error" id="phone-error" hidden></p>
+        <label for="phone-code">短信验证码</label>
+        <div class="row">
+          <input id="phone-code" type="text" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="6 位验证码" />
+          <button type="button" id="phone-send" class="btn btn-ghost">获取验证码</button>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">注册</button>
+        <p class="hint">未注册的手机号会创建学生账号，注册后弹窗设置登录密码。验证码由平台代发，每日上限 30 条；发送失败可改用「邮箱」。</p>
+      </form>
+
+      <form id="form-email" class="login-form auth-only-register" hidden novalidate>
+        <label for="email-input">邮箱</label>
+        <input id="email-input" type="email" autocomplete="email" placeholder="you@example.com" />
+        <label for="email-code">邮箱验证码</label>
+        <div class="row">
+          <input id="email-code" type="text" inputmode="numeric" maxlength="6" placeholder="6 位验证码" />
+          <button type="button" id="email-send" class="btn btn-ghost">获取验证码</button>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">注册</button>
+        <p class="hint small">邮箱验证码由平台代发（发件人 cloudbase_noreply@tencent.com）。若长时间未收到，请查看垃圾邮件，或换用「手机号」标签。注册完成后会弹窗设置登录密码。</p>
+      </form>
+
+      <div class="login-foot">
+        <button type="button" class="link" id="login-forgot">忘记密码</button>
+        <span class="muted">·</span>
+        <button type="button" class="link" id="login-settings">外观设置</button>
+        <span class="muted">·</span>
+        <button type="button" class="link" id="login-privacy">隐私与数据</button>
+      </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 应用主体 ============ -->
+<div id="app" hidden>
+  <header class="topbar">
+    <button type="button" class="icon-btn" id="nav-toggle" aria-label="打开导航">☰</button>
+    <div class="topbar-brand"><span class="brand-mark small">∫</span> 知序</div>
+    <div class="topbar-spacer"></div>
+    <button type="button" class="icon-btn" id="theme-toggle" data-theme-toggle aria-label="切换明暗主题" aria-pressed="false" title="切换明暗主题">◐</button>
+    <button type="button" class="icon-btn" id="calc-open" aria-label="科学计算器">∑</button>
+    <button type="button" class="user-chip" id="user-chip">
+      <span id="user-name">…</span><span class="role-dot" id="user-role"></span>
+    </button>
+  </header>
+
+  <div class="shell">
+    <nav class="sidebar" id="sidebar" aria-label="主导航">
+      <!-- 分组只是视觉分组：仍然是一个个 data-view 按钮，路由逻辑不变 -->
+      <div class="nav-group">
+        <span class="nav-group-title">学习</span>
+        <button type="button" class="nav-item is-active" data-view="home">首页</button>
+        <button type="button" class="nav-item" data-view="checkin">今日充电</button>
+      </div>
+      <div class="nav-group">
+        <span class="nav-group-title">对话</span>
+        <button type="button" class="nav-item" data-view="chat">AI 教师对话</button>
+      </div>
+      <div class="nav-group">
+        <span class="nav-group-title">练习</span>
+        <button type="button" class="nav-item" data-view="practice">练习与错题</button>
+        <button type="button" class="nav-item" data-view="quiz">随堂测练</button>
+      </div>
+      <div class="nav-group">
+        <span class="nav-group-title">工具</span>
+        <button type="button" class="nav-item" data-view="graph">函数图像</button>
+        <button type="button" class="nav-item" data-view="cards">知识卡</button>
+      </div>
+      <div class="nav-group">
+        <span class="nav-group-title">管理</span>
+        <button type="button" class="nav-item" data-view="admin" hidden id="nav-admin">管理员</button>
+        <button type="button" class="nav-item" data-view="settings">设置</button>
+      </div>
+    </nav>
+
+    <main class="content" id="content">
+
+      <!-- ---------- 首页 ---------- -->
+      <section id="view-home" class="view">
+        <!-- 上下文栏：左边标题 + 一句子标签，右边全页唯一主操作 -->
+        <div class="ctxbar">
+          <div class="ctxbar-text">
+            <h2>你好，<span id="home-name">同学</span></h2>
+            <p class="ctxbar-sub" id="home-sub">今天想从哪一步开始？</p>
+          </div>
+          <div class="ctxbar-act">
+            <button type="button" class="btn btn-primary" data-goto="chat">继续对话</button>
+          </div>
+        </div>
+
+        <!-- 第一屏：今日充电大卡。每天一道小题，做完就算来过。点进独立签到视图。 -->
+        <button type="button" class="charge-card" id="home-charge">
+          <span class="charge-icon" aria-hidden="true">⚡</span>
+          <span class="charge-body">
+            <b class="charge-title">今日充电</b>
+            <span class="charge-meta" id="charge-meta">今日 0/1 题　·　连续 0 天</span>
+            <span class="charge-note" id="charge-note" hidden></span>
+          </span>
+          <span class="charge-cta" id="charge-cta">去做今天的题</span>
+        </button>
+
+        <!-- 三张卡：继续对话 / 待复习错题 / 最近测练 -->
+        <div class="home-cards">
+          <section class="panel home-card">
+            <div class="panel-head">
+              <h3>继续对话</h3>
+              <span class="hint small">按最近使用</span>
+            </div>
+            <div id="home-recent" class="mini-list"><p class="muted">还没有对话记录。</p></div>
+            <button type="button" class="btn btn-secondary btn-block" data-goto="chat">开始一次对话</button>
+          </section>
+
+          <section class="panel home-card">
+            <div class="panel-head">
+              <h3>待复习错题</h3>
+              <button type="button" class="btn btn-quiet btn-xs" id="home-mistakes-more">查看全部</button>
+            </div>
+            <div id="home-mistakes" class="mini-list"><p class="muted">暂无错题记录。</p></div>
+            <p class="hint small">点题目或「重做」可以重新作答这道题。</p>
+          </section>
+
+          <section class="panel home-card">
+            <div class="panel-head">
+              <h3>最近测练</h3>
+              <span class="hint small">限时 · 服务端判分</span>
+            </div>
+            <p class="home-mini" id="home-drill">按章节组一套限时卷，交卷后看报告与逐题复盘。</p>
+            <div class="home-card-actions">
+              <button type="button" class="btn btn-secondary" data-goto="quiz">去测练</button>
+              <button type="button" class="btn btn-quiet" data-goto="practice">去练习</button>
+            </div>
+          </section>
+        </div>
+
+        <!-- 统计降为一行小字；「待复习错题」仍是可点的入口 -->
+        <div class="stat-strip">
+          <span>对话会话 <b id="stat-conv">0</b></span>
+          <span>练习作答 <b id="stat-attempt">0</b></span>
+          <span>最近正确率 <b id="stat-acc">—</b></span>
+          <button type="button" class="stat-card stat-link" id="stat-mistake-card" title="查看错题本">待复习错题 <b id="stat-mistake">0</b></button>
+        </div>
+
+        <!-- 其余入口收成一行胶囊，不再单独占一块面板 -->
+        <div class="quick-strip">
+          <button type="button" class="quick" data-goto="graph"><b>函数图像</b></button>
+          <button type="button" class="quick" data-goto="cards"><b>知识卡</b></button>
+          <button type="button" class="quick" id="home-photo"><b>📷 拍照识题</b></button>
+          <button type="button" class="quick" id="home-calc"><b>∑ 计算器</b></button>
+        </div>
+      </section>
+
+      <!-- ---------- 今日充电（每日签到） ---------- -->
+      <section id="view-checkin" class="view" hidden>
+        <div class="ctxbar">
+          <div class="ctxbar-text">
+            <h2>今日充电</h2>
+            <p class="ctxbar-sub">每天一道小题，30 秒到 2 分钟；答错也算来过。</p>
+          </div>
+        </div>
+
+        <div class="panel ck-week">
+          <div class="checkin-head">
+            <div class="checkin-head-left">
+              <span class="checkin-streak" id="checkin-streak">连续 0 天</span>
+              <span class="hint small" id="checkin-streak-note"></span>
+            </div>
+            <span class="badge" id="checkin-today-badge">本周 0/7 天</span>
+          </div>
+          <div class="week-grid" id="checkin-week"></div>
+          <p class="hint small" id="checkin-week-note">上面是本周（周一到周日）。打完勾＝当天完成，写着「补」＝那天的题后来补上了。</p>
+          <div class="alert alert-danger" id="checkin-error" hidden></div>
+        </div>
+
+        <div class="panel ck-question">
+          <h3>今天的题</h3>
+          <div id="checkin-question"></div>
+        </div>
+
+        <div class="panel ck-makeup">
+          <div class="panel-head">
+            <h3>温和补签</h3>
+            <span class="badge" id="checkin-makeup-badge">本周可用 1 次</span>
+          </div>
+          <p class="muted small" id="checkin-makeup-note"></p>
+          <div class="filter-row" id="checkin-makeup-dates"></div>
+          <div id="checkin-makeup-question"></div>
+        </div>
+
+        <details class="hint-fold">
+          <summary>ⓘ 说明</summary>
+          <div class="hint-fold-body">签到只记录「今天你来过」，不代表学得怎么样：这里不排名、不惩罚断签，也不会给出任何掌握度或提分结论。记录按账号隔离，只有你自己看得到。</div>
+        </details>
+      </section>
+
+      <!-- ---------- 对话 ---------- -->
+      <section id="view-chat" class="view" hidden>
+        <div class="chat-layout">
+          <aside class="chat-side" id="chat-side">
+            <div class="chat-side-head">
+              <button type="button" class="btn btn-primary btn-block" id="new-conversation">＋ 新建会话</button>
+            </div>
+            <div id="conversation-list" class="conv-list"></div>
+            <div class="chat-side-foot">
+              <button type="button" class="btn btn-secondary btn-block" id="chat-photo">📷 拍照识题</button>
+            </div>
+          </aside>
+          <!-- 手机端会话列表是右侧抽屉，点遮罩关闭 -->
+          <div class="chat-side-backdrop" id="chat-side-backdrop" hidden></div>
+
+          <section class="chat-main">
+            <header class="chat-head">
+              <button type="button" class="icon-btn chat-side-toggle" id="chat-side-toggle"
+                      aria-label="会话列表" aria-expanded="false" title="会话列表">☰</button>
+              <!-- 桌面端：收起 / 展开左侧会话列表（手机端隐藏，改用上面的抽屉按钮） -->
+              <button type="button" class="icon-btn chat-side-collapse" id="chat-side-collapse"
+                      aria-label="收起会话列表" aria-expanded="true" title="收起会话列表">‹</button>
+              <div class="chat-head-title">
+                <h3 id="chat-title">AI 教师</h3>
+                <p class="muted small" id="chat-topic">极限 · 导数 · 积分</p>
+              </div>
+              <div class="chat-head-actions">
+                <button type="button" class="icon-btn" id="open-mindmap" title="思维导图与对话总结">⊞</button>
+                <button type="button" class="icon-btn" id="rename-conversation" title="重命名会话">✎</button>
+                <button type="button" class="icon-btn" id="delete-conversation" title="删除会话">🗑</button>
+              </div>
+            </header>
+
+            <div class="messages" id="messages" aria-live="polite"></div>
+
+            <!-- 一键回到最下方：只在用户上滑离开底部时出现，
+                 浮在消息区右下角、输入框上方，不遮挡正文也不占布局 -->
+            <button type="button" class="scroll-bottom" id="scroll-bottom" hidden
+                    aria-label="回到最下方的消息" title="回到最下方">
+              <span aria-hidden="true">↓</span>
+              <span class="unread-dot" id="scroll-bottom-dot" hidden></span>
+            </button>
+
+            <div class="chat-empty" id="chat-empty">
+              <span class="chat-mascot" aria-hidden="true">∫</span>
+              <h3>开始与 AI 教师对话</h3>
+              <p class="muted">回答会按步骤讲解，每一步都可以单独追问；回答末尾会给练习建议。</p>
+              <div class="chips">
+                <button type="button" class="chip" data-fill="用 ε–δ 定义说明 lim(x→1)(2x)=2，分步骤讲。">ε–δ 定义</button>
+                <button type="button" class="chip" data-fill="为什么 |x| 在 x=0 连续但不可导？分步骤说明。">连续与可导</button>
+                <button type="button" class="chip" data-fill="用换元法求 ∫₀¹ 2x(x²+1)dx，每一步给出依据。">换元积分</button>
+                <button type="button" class="chip" data-fill="说明洛必达法则的适用条件，并给一个反例。">洛必达条件</button>
+              </div>
+            </div>
+
+            <form class="composer" id="composer">
+              <!-- 输入区是一个圆角大框：输入框、📷、∑ 都在框内；符号栏点 ∑ 才弹出 -->
+              <div class="composer-box">
+                <textarea id="message-input" rows="1" placeholder="输入你的高数问题…（Enter 发送，Shift+Enter 换行）" maxlength="4000"></textarea>
+                <div class="symbol-pop" id="composer-symbols" hidden>
+                  <div class="symbol-row">
+                    <div class="symbol-bar" id="chat-symbols" aria-label="高数符号输入"></div>
+                    <button type="button" class="symbol-toggle" id="chat-symbols-toggle" aria-expanded="false" title="展开全部符号（多行铺开）">⌄</button>
+                  </div>
+                </div>
+                <div class="composer-tools">
+                  <button type="button" class="icon-btn" id="composer-photo" title="拍照识题" aria-label="拍照识题">📷</button>
+                  <button type="button" class="icon-btn" id="composer-symbols-btn" aria-expanded="false" title="符号键盘" aria-label="符号键盘">∑</button>
+                  <span class="composer-gap" aria-hidden="true"></span>
+                  <button type="submit" class="btn btn-primary" id="send-btn">发送</button>
+                  <button type="button" class="btn btn-secondary" id="stop-btn" hidden>停止</button>
+                </div>
+              </div>
+              <p class="hint small" id="composer-hint"><span class="hint-full">AI 可能出错，请核对关键推导；回答末尾的练习建议不会自动跳转。</span><span class="hint-short">AI 可能出错，请核对关键推导。</span></p>
+            </form>
+          </section>
+        </div>
+      </section>
+
+      <!-- ---------- 练习 ---------- -->
+      <section id="view-practice" class="view" hidden>
+        <div class="ctxbar">
+          <div class="ctxbar-text">
+            <h2>练习与错题</h2>
+            <p class="ctxbar-sub">一次只做一道题：选主题、定难度，剩下的交给 AI。</p>
+          </div>
+        </div>
+        <div class="tabs seg" role="tablist">
+          <button type="button" class="tab is-active" data-practice-tab="ai" role="tab">AI 现场出题</button>
+          <button type="button" class="tab" data-practice-tab="fixed" role="tab">固定题库（36 题）</button>
+          <button type="button" class="tab" data-practice-tab="personal" role="tab">个人题库</button>
+          <button type="button" class="tab" data-practice-tab="quizzes" role="tab">我做过的卷子</button>
+          <button type="button" class="tab" data-practice-tab="mistakes" role="tab">错题本</button>
+        </div>
+
+        <div id="practice-ai" class="practice-pane">
+          <div class="panel gen-panel">
+            <div class="filter-row gen-toolbar pill-toolbar">
+              <label>主题
+                <select id="gen-topic"><option value="limit">极限</option><option value="derivative">导数</option><option value="integral">积分</option></select>
+              </label>
+              <label>难度
+                <select id="gen-difficulty"><option value="基础">基础</option><option value="巩固">巩固</option><option value="进阶">进阶</option><option value="拔高">拔高</option><option value="冲刺">冲刺</option><option value="巅峰">巅峰</option></select>
+              </label>
+              <label>解法
+                <select id="gen-method"><option value="auto">自动轮转（做对就换一招）</option></select>
+              </label>
+              <button type="button" class="btn btn-primary" id="gen-exercise">生成一道练习</button>
+            </div>
+            <label class="gen-req" for="gen-requirement">
+              <span class="gen-req-label">出题要求 <span class="hint small">可选，一句话就够</span></span>
+              <input type="text" id="gen-requirement" maxlength="200" autocomplete="off"
+                placeholder="例如：只要能用洛必达做的；带参数讨论；用生活场景出题">
+            </label>
+            <p class="hint small" id="gen-status"></p>
+            <details class="hint-fold">
+              <summary>ⓘ 说明</summary>
+              <div class="hint-fold-body">
+                <p>AI 会依据你近期对话、错题与作答记录，现场生成一道四选一练习。生成的题目如实标注核验范围，并自动存入「个人题库」，可以随时重做或删除。</p>
+                <p><b>解法会自动轮转：</b>做对当前这一招（例如洛必达），下一题就换一招（等价无穷小 → 泰勒 → 夹逼…）；做错就先在同一招上再练一道，连错两次才换，并把它排进「待穿插」，过几题再穿插回来。想让系统一直考某一招，直接改上面的解法下拉。</p>
+                <p>「解法」指<b>解题方法</b>，不是知识点：同一个知识点可以用洛必达做，也可以用等价无穷小、泰勒、换元、分部、对称性做。一轮做下来会被逼着换工具，而不是靠一招通吃。基础档不会要求洛必达、泰勒这类高阶手法（契约里基础只能用四则与基本公式），选了也会自动落到该档允许的招上。</p>
+                <p><b>出题要求</b>是给自己的一句话说明：想让题目考什么、用什么情境、限定哪种方法，写进去即可。它只调整题材与问法，不会让题目变简单，也不会提前透露答案。</p>
+                <p>难度口径：<b>基础</b>＝一步可得；<b>巩固</b>＝两到三步；<b>进阶</b>＝四到六步；<b>拔高</b>＝期末压轴（可跨知识点，允许泰勒、级数、多元、矩阵）；<b>冲刺</b>＝竞赛中档（多工具组合、构造辅助函数、放缩）；<b>巅峰</b>＝竞赛压轴（两处以上非标准技巧）。拔高及以上要求答案可核验，做不到会降一级生成；巅峰题标注「挑战题」。</p>
+                <p>难度分档是<b>设计标定</b>（按考试大纲与竞赛大纲的能力层级划分），没有用真实作答数据校准过，不代表实测难度值。</p>
+                <p>拔高及以上会参考公开竞赛真题的<b>题型结构</b>（校准步数与手法），题干与数据一律现场自拟，不照抄原题；复核小字只说明核验方式，不会透露正确选项。</p>
+              </div>
+            </details>
+          </div>
+          <div id="practice-question"></div>
+        </div>
+
+        <div id="practice-fixed" class="practice-pane" hidden>
+          <div class="panel gen-panel">
+            <div class="filter-row gen-toolbar pill-toolbar">
+              <label>主题
+                <select id="fixed-topic"><option value="limit">极限</option><option value="derivative">导数</option><option value="integral">积分</option></select>
+              </label>
+              <button type="button" class="btn btn-secondary" id="fixed-next">换一题</button>
+              <span class="muted small" id="fixed-progress"></span>
+            </div>
+            <details class="hint-fold">
+              <summary>ⓘ 说明</summary>
+              <div class="hint-fold-body">固定题库共 36 题（每主题 12 题），含解析与难度；换题无需先提交。</div>
+            </details>
+          </div>
+          <div id="fixed-question"></div>
+        </div>
+
+        <div id="practice-personal" class="practice-pane practice-wide" hidden>
+          <div class="bank-layout">
+            <aside class="bank-side">
+              <div class="panel">
+                <h3>个人题库</h3>
+                <div class="filter-row">
+                  <button type="button" class="btn btn-secondary" id="refresh-personal">刷新</button>
+                  <button type="button" class="btn btn-danger-quiet" id="clear-personal">清空个人题库</button>
+                </div>
+                <p class="hint small" id="personal-status"></p>
+                <details class="hint-fold">
+                  <summary>ⓘ 说明</summary>
+                  <div class="hint-fold-body">AI 现场生成的题目会自动存进这里，可以随时重做；不需要的题目可以直接删除。</div>
+                </details>
+              </div>
+            </aside>
+            <div class="bank-main"><div id="personal-list"></div></div>
+          </div>
+        </div>
+
+        <div id="practice-quizzes" class="practice-pane practice-wide" hidden>
+          <div class="panel">
+            <div class="panel-head">
+              <h3>我做过的卷子</h3>
+              <div class="filter-row">
+                <button type="button" class="btn btn-secondary" id="quiz-history-refresh">刷新</button>
+                <button type="button" class="btn btn-primary" data-goto="quiz">去随堂测练</button>
+              </div>
+            </div>
+            <details class="hint-fold">
+              <summary>ⓘ 说明</summary>
+              <div class="hint-fold-body">按生成时间倒序。状态包括：已完成、未交卷（可继续作答）、超时提交、已过期（可查看、可补交）。</div>
+            </details>
+          </div>
+          <div id="quiz-history"></div>
+        </div>
+
+        <div id="practice-mistakes" class="practice-pane practice-wide" hidden>
+          <div class="bank-layout">
+            <aside class="bank-side">
+              <div class="panel">
+                <h3>错题本</h3>
+                <div class="filter-row">
+                  <button type="button" class="btn btn-secondary" id="refresh-mistakes">刷新</button>
+                  <button type="button" class="btn btn-secondary" id="make-mistake-practice">针对错题再出一题</button>
+                  <button type="button" class="btn btn-danger-quiet" id="clear-mistakes">清空错题本</button>
+                </div>
+                <details class="hint-fold">
+                  <summary>ⓘ 说明</summary>
+                  <div class="hint-fold-body">按错题类型归类，来自你在练习中的实际作答记录。不再需要的错题可以逐条删除。</div>
+                </details>
+              </div>
+            </aside>
+            <div class="bank-main"><div id="mistake-list"></div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ---------- 随堂测练 ---------- -->
+      <section id="view-quiz" class="view" hidden>
+        <div id="quiz-setup">
+          <div class="ctxbar">
+            <div class="ctxbar-text">
+              <h2>随堂测练</h2>
+              <p class="ctxbar-sub">选一段时间，生成一整套满分 100 的题；作答时不显示对错，交卷后统一判分。</p>
+            </div>
+          </div>
+          <div class="quiz-setup-grid">
+            <div class="panel quiz-form">
+              <div class="filter-row quiz-time-row">
+                <label>时长
+                  <select id="quiz-minutes"></select>
+                </label>
+                <label>难度
+                  <select id="quiz-difficulty">
+                    <option value="基础">基础</option>
+                    <option value="巩固">巩固</option>
+                    <option value="进阶">进阶</option>
+                    <option value="拔高">拔高</option>
+                    <option value="冲刺">冲刺</option>
+                    <option value="巅峰">巅峰</option>
+                  </select>
+                </label>
+              </div>
+              <!-- 难度色阶：纯视觉刻度，跟着上面的下拉走（js/ui.js 同步 data-level），不是第二个控件 -->
+              <div class="level-scale" id="quiz-level-scale" data-level="基础" aria-hidden="true">
+                <span></span><span></span><span></span><span></span><span></span><span></span>
+              </div>
+              <div class="level-scale-labels" aria-hidden="true">
+                <span>基础</span><span>巩固</span><span>进阶</span><span>拔高</span><span>冲刺</span><span>巅峰</span>
+              </div>
+              <div class="filter-row quiz-topic-row">
+                <span class="muted small">主题（可多选）</span>
+                <label class="chip-label"><input type="checkbox" data-quiz-topic="limit" checked /> 极限</label>
+                <label class="chip-label"><input type="checkbox" data-quiz-topic="derivative" checked /> 导数</label>
+                <label class="chip-label"><input type="checkbox" data-quiz-topic="integral" checked /> 积分</label>
+                <label class="chip-label"><input type="checkbox" data-quiz-topic="series" checked /> 级数</label>
+                <label class="chip-label"><input type="checkbox" data-quiz-topic="multivar" checked /> 多元</label>
+                <label class="chip-label"><input type="checkbox" data-quiz-topic="linear" checked /> 线代</label>
+              </div>
+              <label for="quiz-requirement">简短要求（可选，最多 200 字）</label>
+              <textarea id="quiz-requirement" rows="2" maxlength="200" placeholder="例如：多考极限；计算别太繁；不要出证明题"></textarea>
+            </div>
+
+            <!-- 右侧预览卡：题量、生成按钮、生成状态都在这里，≥1024px 时随页面 sticky -->
+            <aside class="panel quiz-preview">
+              <h3>这套卷子</h3>
+              <p class="hint small" id="quiz-plan"></p>
+              <div class="filter-row">
+                <button type="button" class="btn btn-primary" id="quiz-start">生成整套卷子</button>
+              </div>
+              <!-- 生成中才出现：一次整卷要连打十几分钟，等不下去时必须能停 -->
+              <div class="filter-row quiz-cancel-row" id="quiz-cancel-row" hidden>
+                <button type="button" class="btn btn-ghost" id="quiz-cancel">取消生成</button>
+              </div>
+              <p class="hint small" id="quiz-gen-status"></p>
+              <details class="hint-fold">
+                <summary>ⓘ 说明</summary>
+                <div class="hint-fold-body">
+                  <p>题量按「单选 3 分钟、填空 5 分钟、预留 1 分钟交卷」由程序计算，最多 12 题；填空题约占 20%，题量少于 4 题时可以没有填空题。</p>
+                  <p>时长选「期末套题」时按校内真卷的骨架排：120 分钟、20 题、100 分，五段结构（单选 6×3、填空 6×3、计算 6×8、应用 1×8、证明 1×8）。</p>
+                  <p>难度仍是六档，选哪档就按哪档出题。三套真题只用来标定「巩固」这一档的难度感：选「巩固」时计算题沿用真题那六个模板、证明题只考拉格朗日与零点定理；往上加档则放开这些限制，允许加深，卷面五段与分值不变。</p>
+                  <p>六档口径与「练习」页一致；拔高及以上每题都要能核验，巅峰题标注「挑战题」并做两次独立复核。高难度题先取题库里核验过的同档题，取不到就现场生成，仍凑不齐时按实际题数缩减，绝不会拿简单题贴上高难标签。</p>
+                  <p>满分固定 100 分，分值为整数；题目以单选为主，少量填空，默认不出解答题。交卷后可在报告页把整卷连同答案解析导成 PDF。生成失败会如实说明，不会伪装成「题目较难」。</p>
+                </div>
+              </details>
+            </aside>
+          </div>
+        </div>
+        <div id="quiz-paper" hidden></div>
+        <div id="quiz-report" hidden></div>
+      </section>
+
+      <!-- ---------- 函数图像 ---------- -->
+      <section id="view-graph" class="view" hidden>
+        <div class="ctxbar">
+          <div class="ctxbar-text">
+            <h2>函数图像</h2>
+            <p class="ctxbar-sub">输入 f(x) 就能画；切线、定积分、零点在右栏点一下。</p>
+          </div>
+        </div>
+
+        <!-- 一行工具条：图表因此能整体上提，把高度让给画布 -->
+        <div class="panel graph-toolbar">
+          <label for="fx-input">f(x) =</label>
+          <input id="fx-input" type="text" value="x^2-2" spellcheck="false" maxlength="600" />
+          <div class="filter-row">
+            <button type="button" class="btn btn-primary" id="plot-btn">绘制</button>
+            <label>x 范围
+              <input id="x-min" type="text" value="-5" class="tiny" />
+              <input id="x-max" type="text" value="5" class="tiny" />
+            </label>
+            <button type="button" class="btn btn-secondary" id="plot-reset">重置视角</button>
+          </div>
+          <p class="hint small" id="plot-status"></p>
+          <!-- 输入不合格式时给出「猜你想输入」：修得出来就给一键替换，修不出来就解释这页要什么 -->
+          <div class="suggest-row" id="plot-suggest" hidden></div>
+        </div>
+
+        <div class="graph-layout">
+          <div class="graph-canvas-wrap">
+            <canvas id="plot-canvas" width="900" height="520"></canvas>
+          </div>
+          <div class="graph-tools">
+            <div class="panel explore-panel">
+              <h3>探索模式</h3>
+              <div class="tabs small-tabs" role="tablist">
+                <button type="button" class="tab is-active" data-explore="derivative">导数 / 切线</button>
+                <button type="button" class="tab" data-explore="integral">定积分</button>
+                <button type="button" class="tab" data-explore="limit">极限邻近值</button>
+                <button type="button" class="tab" data-explore="zeros">零点</button>
+              </div>
+              <div id="explore-derivative" class="explore-pane">
+                <label>x₀ <input id="exp-x0" type="text" value="1" class="tiny" /></label>
+                <button type="button" class="btn btn-secondary" id="run-derivative">求切线</button>
+              </div>
+              <div id="explore-integral" class="explore-pane" hidden>
+                <label>a <input id="exp-a" type="text" value="0" class="tiny" /></label>
+                <label>b <input id="exp-b" type="text" value="2" class="tiny" /></label>
+                <button type="button" class="btn btn-secondary" id="run-integral">计算定积分</button>
+              </div>
+              <div id="explore-limit" class="explore-pane" hidden>
+                <label>x₀ <input id="exp-limit-x0" type="text" value="1" class="tiny" /></label>
+                <button type="button" class="btn btn-secondary" id="run-limit">取左右邻近值</button>
+              </div>
+              <div id="explore-zeros" class="explore-pane" hidden>
+                <button type="button" class="btn btn-secondary" id="run-zeros">在区间内搜索零点</button>
+              </div>
+              <div id="explore-output" class="explore-output"></div>
+            </div>
+
+            <div class="panel symbolic-panel">
+              <h3>符号运算</h3>
+              <p class="hint small">对多项式或有闭式导数的表达式给出符号结果；不支持时如实说明。</p>
+              <button type="button" class="btn btn-secondary" id="run-symbolic">求 f′(x) 与不定积分</button>
+              <div id="symbolic-output" class="explore-output"></div>
+            </div>
+
+            <!-- 符号键盘默认全部铺开（常用的就是那几个），点右侧箭头可压回一行 -->
+            <div class="panel symbol-panel">
+              <h3>符号键盘</h3>
+              <div class="symbol-row is-open">
+                <div class="symbol-bar" id="graph-symbols" aria-label="函数符号输入"></div>
+                <button type="button" class="symbol-toggle" id="graph-symbols-toggle" aria-expanded="true" title="收起为一行">&#8963;</button>
+              </div>
+              <p class="hint small">点一个符号就插到上面的 f(x) 里，光标位置插入。</p>
+            </div>
+          </div>
+        </div>
+        <details class="hint-fold">
+          <summary>ⓘ 说明</summary>
+          <div class="hint-fold-body">图像与数值结果用于建立直觉，不构成数学证明；极限邻近值只给出取值表，不判定极限是否存在。</div>
+        </details>
+      </section>
+
+      <!-- ---------- 知识卡 ---------- -->
+      <section id="view-cards" class="view" hidden>
+        <div class="ctxbar">
+          <div class="ctxbar-text">
+            <h2>知识卡</h2>
+            <p class="ctxbar-sub">极限、导数、积分的基础卡与课程导航；对外出处可点开看。</p>
+          </div>
+        </div>
+        <div class="filter-row" id="card-filter">
+          <button type="button" class="chip is-active" data-card-filter="all">全部</button>
+          <button type="button" class="chip" data-card-filter="limit">极限</button>
+          <button type="button" class="chip" data-card-filter="derivative">导数</button>
+          <button type="button" class="chip" data-card-filter="integral">积分</button>
+          <button type="button" class="chip" data-card-filter="reference">课程导航</button>
+        </div>
+        <div id="card-list" class="card-list"></div>
+      </section>
+
+      <!-- ---------- 管理员 ---------- -->
+      <section id="view-admin" class="view" hidden>
+        <h2>管理员</h2>
+        <div class="tabs" role="tablist">
+          <button type="button" class="tab is-active" data-admin-tab="events" role="tab">事件日志</button>
+          <button type="button" class="tab" data-admin-tab="users" role="tab">账号</button>
+          <button type="button" class="tab" data-admin-tab="feedback" role="tab">反馈</button>
+          <button type="button" class="tab" data-admin-tab="bank" role="tab">题库</button>
+        </div>
+        <div id="admin-events" class="admin-pane"><div class="panel"><button type="button" class="btn btn-ghost" id="reload-events">刷新</button><div id="events-list" class="table-wrap"></div></div></div>
+        <div id="admin-users" class="admin-pane" hidden><div class="panel"><div id="users-list" class="table-wrap"></div></div></div>
+        <div id="admin-feedback" class="admin-pane" hidden><div class="panel"><div id="feedback-list" class="table-wrap"></div></div></div>
+        <div id="admin-bank" class="admin-pane" hidden><div id="qb-panel"></div></div>
+      </section>
+
+      <!-- ---------- 设置 ---------- -->
+      <section id="view-settings" class="view" hidden>
+        <div class="ctxbar">
+          <div class="ctxbar-text">
+            <h2>设置</h2>
+            <p class="ctxbar-sub">账号与教学偏好、外观、数据；只影响你自己的账号。</p>
+          </div>
+        </div>
+
+        <div class="settings-shell">
+          <!-- 左侧分类导航：点一下滚到对应卡片（不隐藏任何卡片，深链接与脚本都不受影响） -->
+          <nav class="settings-nav" id="settings-nav" aria-label="设置分类">
+            <button type="button" class="settings-nav-item is-active" data-settings-cat="account">账号与登录</button>
+            <button type="button" class="settings-nav-item" data-settings-cat="teach">教学偏好</button>
+            <button type="button" class="settings-nav-item" data-settings-cat="look">外观</button>
+            <button type="button" class="settings-nav-item" data-settings-cat="model">大模型</button>
+            <button type="button" class="settings-nav-item" data-settings-cat="demo" id="settings-nav-demo" hidden>演示账号</button>
+            <button type="button" class="settings-nav-item" data-settings-cat="data">安全与数据</button>
+            <button type="button" class="settings-nav-item" data-settings-cat="about">关于</button>
+          </nav>
+
+          <div class="settings-body">
+            <div class="panel" data-settings-cat="account">
+              <h3>账号</h3>
+              <p>当前身份：<b id="settings-role">学生</b>　<span class="muted" id="settings-id"></span></p>
+              <label for="settings-name">显示名称</label>
+              <input id="settings-name" type="text" maxlength="40" />
+              <button type="button" class="btn btn-primary" id="save-name">保存名称</button>
+            </div>
+
+            <div class="panel" data-settings-cat="account">
+              <h3>其他</h3>
+              <p class="muted small">新手引导与登录状态都在这里管理，主界面不再放这两个入口。</p>
+              <div class="filter-row">
+                <button type="button" class="btn btn-secondary" id="replay-onboarding">重看新手引导</button>
+                <button type="button" class="btn btn-danger-quiet" id="sign-out">退出登录</button>
+              </div>
+            </div>
+
+            <div class="panel" data-settings-cat="teach">
+              <h3>教学偏好</h3>
+              <div class="filter-row">
+                <label>讲解节奏
+                  <select id="pref-pace"><option value="简洁">简洁</option><option value="标准">标准</option><option value="详细">详细</option></select>
+                </label>
+                <label>例题比例
+                  <select id="pref-style"><option value="均衡">均衡</option><option value="偏例子">偏例子</option><option value="偏推导">偏推导</option></select>
+                </label>
+                <label>单次时长
+                  <select id="pref-minutes"><option value="3">3 分钟</option><option value="10">10 分钟</option><option value="20">20 分钟</option></select>
+                </label>
+                <button type="button" class="btn btn-primary" id="save-prefs">保存偏好</button>
+              </div>
+            </div>
+
+            <div class="panel" data-settings-cat="look">
+              <h3>外观</h3>
+              <div class="filter-row">
+                <label>主题
+                  <select id="pref-theme"><option value="light">明亮</option><option value="dark">暗色</option></select>
+                </label>
+                <label>配色风格
+                  <select id="pref-style-name"><option value="aurora">极光</option><option value="paper">纸张</option><option value="slate">石墨</option></select>
+                </label>
+              </div>
+            </div>
+
+            <div class="panel" data-settings-cat="model">
+              <h3>大模型</h3>
+              <p class="muted small">平台内置模型，无需填写 API Key。识图与讲解分别计量。</p>
+              <label for="pref-model">当前模型</label>
+              <select id="pref-model"></select>
+              <p class="hint small" id="model-hint"></p>
+            </div>
+
+            <div class="panel" id="panel-demo" data-settings-cat="demo" hidden>
+              <h3>演示账号（仅管理员可见）</h3>
+              <label for="demo-email">演示账号（邮箱或手机号）</label>
+              <input id="demo-email" type="text" placeholder="demo@example.com 或 13800000000" />
+              <label for="demo-password">演示密码</label>
+              <input id="demo-password" type="password" placeholder="至少 6 位" />
+              <div class="filter-row">
+                <button type="button" class="btn btn-primary" id="save-demo">保存为演示账号</button>
+                <button type="button" class="btn btn-danger-quiet" id="clear-demo">重置演示账号（清除记录）</button>
+              </div>
+              <p class="hint small" id="demo-status"></p>
+              <details class="hint-fold">
+                <summary>ⓘ 说明</summary>
+                <div class="hint-fold-body">
+                  <p>这里只是把「交给评审的那个账号」记下来，方便随时核对或更换。<b>登录页不会显示账号密码，也没有「一键进入」</b>，所以只有拿到你投递材料里那组凭据的人才能进。密码以明文保存在应用配置中，请只填演示账号，不要用你的私人密码。</p>
+                  <p>平台不允许管理员替别人建号或改密码，所以「重置」在技术上等于：抹掉当前记录 → 用新注册的账号重新登记。建议演示账号单独注册一个（邮箱标签注册时就能设密码），不要和你的私人账号混用。</p>
+                </div>
+              </details>
+            </div>
+
+            <div class="panel" data-settings-cat="data">
+              <h3>安全</h3>
+              <button type="button" class="btn btn-secondary" id="open-password">修改密码（邮箱账号）</button>
+              <div id="password-box" hidden>
+                <label for="old-password">原密码</label><input id="old-password" type="password" />
+                <label for="new-password">新密码</label><input id="new-password" type="password" />
+                <button type="button" class="btn btn-primary" id="save-password">保存新密码</button>
+              </div>
+            </div>
+
+            <div class="panel" data-settings-cat="data">
+              <h3>数据</h3>
+              <p class="muted small">你的对话、练习、错题与上传的题目图片都保存在云服务中，并按账号隔离。</p>
+              <div class="filter-row">
+                <button type="button" class="btn btn-secondary" id="export-data">导出我的学习数据（JSON）</button>
+                <button type="button" class="btn btn-danger-quiet" id="clear-attempts">清空我的练习记录</button>
+              </div>
+            </div>
+
+            <div class="panel" data-settings-cat="about">
+              <h3>关于</h3>
+              <p>当前版本：<b id="app-version">1.16fix19</b></p>
+              <details class="hint-fold">
+                <summary>ⓘ 说明</summary>
+                <div class="hint-fold-body">遇到疑似「上一版遗留」的问题，先对着这里核一眼版本号：页面上没显示新版本号，说明浏览器拿的还是旧缓存，按 <b>Ctrl+F5</b> 强制刷新即可。</div>
+              </details>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<!-- ============ 科学计算器 ============ -->
+<dialog id="dlg-calculator" class="modal">
+  <div class="modal-head"><h3>科学计算器</h3><button type="button" class="icon-btn" id="calc-close" aria-label="关闭">✕</button></div>
+  <div class="calc-display">
+    <input id="calc-expr" type="text" spellcheck="false" placeholder="例如 2^10*sin(pi/6)" />
+    <output id="calc-result">按 = 或 Enter 计算</output>
+  </div>
+  <div class="calc-pad">
+    <div id="calc-funcs" class="calc-grid"></div>
+    <div id="calc-nums" class="calc-grid"></div>
+  </div>
+  <div class="modal-foot">
+    <button type="button" class="btn btn-ghost" id="calc-mode">DEG</button>
+    <button type="button" class="btn btn-ghost" id="calc-insert">插入到对话输入框</button>
+  </div>
+</dialog>
+
+<!-- ============ 拍照识题 ============ -->
+<dialog id="dlg-mindmap" class="modal wide">
+  <div class="modal-head">
+    <h3 id="mindmap-title">思维导图</h3>
+    <button type="button" class="icon-btn" id="mindmap-close" aria-label="关闭">✕</button>
+  </div>
+  <div class="ui-body">
+    <div class="tabs" role="tablist">
+      <button type="button" class="tab is-active" data-mindmap-tab="map" role="tab">思维导图</button>
+      <button type="button" class="tab" data-mindmap-tab="summary" role="tab">对话总结</button>
+      <button type="button" class="tab" data-mindmap-tab="name" role="tab">命名建议</button>
+    </div>
+
+    <div id="mindmap-pane-map" class="mindmap-pane">
+      <div class="mindmap-toolbar">
+        <button type="button" class="btn btn-ghost" id="mindmap-export-svg">下载 SVG</button>
+        <button type="button" class="btn btn-ghost" id="mindmap-export-png">下载 PNG</button>
+        <span class="muted small">根节点就是这次会话的名字，一级是每一轮提问，二级是回答里拆出的步骤。</span>
+      </div>
+      <div class="mindmap-stage" id="mindmap-stage"></div>
+    </div>
+
+    <div id="mindmap-pane-summary" class="mindmap-pane" hidden>
+      <div id="summary-body"></div>
+    </div>
+
+    <div id="mindmap-pane-name" class="mindmap-pane" hidden>
+      <p class="muted small">按「学期-章节-知识点」自动拟了这些名字，点一下直接设为会话名（也可以在此基础上改）。</p>
+      <div class="chips" id="name-suggest-list"></div>
+      <div class="row" style="margin-top:12px">
+        <button type="button" class="btn btn-primary" id="name-apply-custom">自己写一个</button>
+      </div>
+    </div>
+  </div>
+  <div class="modal-foot">
+    <button type="button" class="btn btn-ghost" id="mindmap-done">关闭</button>
+  </div>
+</dialog>
+
+<dialog id="dlg-photo" class="modal wide">
+  <div class="modal-head"><h3>拍照识题</h3><button type="button" class="icon-btn" id="photo-close" aria-label="关闭">✕</button></div>
+  <div class="photo-steps" id="photo-steps"></div>
+
+  <div id="photo-stage-pick" class="photo-stage">
+    <p class="muted">拍摄或选择一张题目图片（JPEG / PNG / WebP，单张不超过 8MB）。图片会上传到你的私有空间，仅你自己可见。</p>
+    <details class="hint-fold">
+      <summary>ⓘ 说明</summary>
+      <div class="hint-fold-body">手机拍照的小提示：<b>正对题目、别带阴影、把题目占满画面</b>。图片识别不出内容，九成是拍得太斜、太暗或字太小，而不是模型不行。</div>
+    </details>
+    <div class="row">
+      <label class="btn btn-primary">
+        选择图片
+        <input type="file" id="photo-file" accept="image/jpeg,image/png,image/webp" hidden />
+      </label>
+      <label class="btn btn-ghost">
+        直接拍照
+        <input type="file" id="photo-camera" accept="image/*" capture="environment" hidden />
+      </label>
+    </div>
+  </div>
+
+  <div id="photo-stage-crop" class="photo-stage" hidden>
+    <p class="muted">拖动滑块裁剪题目区域，然后识别。<b>只框住题目本身</b>，把桌面、手指、页边空白都裁掉，识别会准很多。</p>
+    <div class="crop-wrap"><canvas id="crop-canvas" width="900" height="560"></canvas></div>
+    <div class="orient-row">
+      <span class="hint small">方向不对？</span>
+      <button type="button" class="btn btn-ghost" id="photo-rotate-ccw" title="逆时针旋转 90°">⟲ 左转</button>
+      <button type="button" class="btn btn-ghost" id="photo-rotate-cw" title="顺时针旋转 90°">⟳ 右转</button>
+      <button type="button" class="btn btn-ghost" id="photo-flip" title="左右镜像翻转">⇋ 翻转</button>
+    </div>
+    <p class="hint small" id="photo-orient-hint" hidden></p>
+    <div class="filter-row">
+      <label>左 <input type="range" id="crop-l" min="0" max="100" value="0" /></label>
+      <label>上 <input type="range" id="crop-t" min="0" max="100" value="0" /></label>
+      <label>右 <input type="range" id="crop-r" min="0" max="100" value="100" /></label>
+      <label>下 <input type="range" id="crop-b" min="0" max="100" value="100" /></label>
+    </div>
+    <div class="row">
+      <button type="button" class="btn btn-primary" id="photo-recognize">开始识别</button>
+      <button type="button" class="btn btn-ghost" id="photo-repick">重新选择</button>
+    </div>
+    <p class="hint small" id="photo-recog-status"></p>
+    <p class="hint small">识别不出内容时不要反复重拍同一张，先检查是不是拍斜了或光线不够；也可以直接手动填写题干。</p>
+  </div>
+
+  <div id="photo-stage-confirm" class="photo-stage" hidden>
+    <p class="muted">识别结果由你确认或修正后，才会交给 AI 教师讲解。</p>
+    <div class="photo-preview rich" id="photo-preview"></div>
+    <details class="photo-edit">
+      <summary>需要修正？展开「修正识别原文」</summary>
+      <p class="hint small">公式请用 <code>\( … \)</code> 包裹，例如 <code>\(\frac{1}{2}\)</code>；修改后上方的预览会实时更新。</p>
+      <label for="photo-problem">题目正文</label>
+      <textarea id="photo-problem" rows="3"></textarea>
+      <label for="photo-math">公式与条件</label>
+      <textarea id="photo-math" rows="3"></textarea>
+      <label for="photo-steps-text">你已有的解题步骤（可留空）</label>
+      <textarea id="photo-steps-text" rows="3"></textarea>
+    </details>
+    <div id="photo-uncertain" class="uncertain-box"></div>
+    <div class="row">
+      <button type="button" class="btn btn-primary" id="photo-confirm">确认并交给 AI 讲解</button>
+      <button type="button" class="btn btn-ghost" id="photo-recropp">重新裁剪</button>
+    </div>
+  </div>
+</dialog>
+
+<!-- ============ 新手引导 ============ -->
+<div id="onboarding" class="onboarding" hidden>
+  <div class="onboarding-card">
+    <div class="onboarding-progress" id="ob-progress"></div>
+    <h3 id="ob-title"></h3>
+    <p id="ob-body"></p>
+    <div class="onboarding-actions">
+      <button type="button" class="link" id="ob-skip">跳过引导</button>
+      <div class="row">
+        <button type="button" class="btn btn-ghost" id="ob-prev">上一步</button>
+        <button type="button" class="btn btn-primary" id="ob-next">下一步</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 应用内自定义对话框（替代浏览器原生 prompt / confirm） ============ -->
+<dialog id="ui-dialog" class="modal ui-modal">
+  <div class="modal-head"><h3 id="ui-title">提示</h3><button type="button" class="icon-btn" id="ui-x" aria-label="关闭">✕</button></div>
+  <div class="ui-body">
+    <p class="ui-text muted" id="ui-text" hidden></p>
+    <label id="ui-label" for="ui-input" hidden></label>
+    <input id="ui-input" type="text" hidden />
+    <textarea id="ui-textarea" rows="4" hidden></textarea>
+    <p class="field-error" id="ui-error" hidden></p>
+    <div class="ui-suggest" id="ui-suggest" hidden></div>
+  </div>
+  <div class="modal-foot">
+    <button type="button" class="btn btn-ghost" id="ui-cancel">取消</button>
+    <button type="button" class="btn btn-primary" id="ui-ok">确定</button>
+  </div>
+</dialog>
+
+<!-- 注册后设置登录密码：账号已用临时密码建好，这里用「旧密码换新密码」把密码改成用户自己的 -->
+<dialog id="dlg-set-password" class="modal">
+  <div class="modal-head"><h3>设置登录密码</h3></div>
+  <div class="ui-body">
+    <p class="ui-text muted" id="setpwd-tip">账号已经创建。设置一个密码，下次就能在登录页用「账号 + 密码」直接进入。</p>
+    <label for="setpwd-new">密码（至少 6 位）</label>
+    <input id="setpwd-new" type="password" autocomplete="new-password" placeholder="设置登录密码" />
+    <label for="setpwd-again">再输一次</label>
+    <input id="setpwd-again" type="password" autocomplete="new-password" placeholder="再输一次确认" />
+    <p class="field-error" id="setpwd-error" hidden></p>
+  </div>
+  <div class="modal-foot">
+    <button type="button" class="btn btn-primary" id="setpwd-save">保存密码并进入</button>
+  </div>
+</dialog>
+
+<div id="toast" class="toast" hidden></div>
+
+<script src="assets/vendor/katex/katex.min.js"></script>
+<script src="assets/vendor/katex/contrib/auto-render.min.js"></script>
+<!-- 云服务 SDK：优先用站内副本（同源、不受 CDN 波动影响），失败再依次回退到 CDN。
+     站内副本对应版本 0.1.3-dev.c090db7.202610050023，如需升级整体替换 assets/vendor/workbuddy-cloud-sdk/index.global.js。 -->
+<script src="assets/vendor/workbuddy-cloud-sdk/index.global.js"></script>
+<script>
+  if (!window.WorkBuddyCloud) {
+    document.write('<script src="https://fastly.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js"><\/script>');
+  }
+</script>
+<script>
+  if (!window.WorkBuddyCloud) {
+    document.write('<script src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js"><\/script>');
+  }
+</script>
+<script src="js/config.js?v=20261214b"></script>
+<script src="js/contest.js?v=20261214b"></script>
+<script src="js/bank.js?v=20261214b"></script>
+<script src="js/mnemonic.js?v=20261214b"></script>
+<script src="js/summary.js?v=20261214b"></script>
+<script src="js/mathkit.js?v=20261214b"></script>
+<script src="js/verifier.js?v=20261214b"></script>
+<script src="js/render.js?v=20261214b"></script>
+<script src="js/ui.js?v=20261214b"></script>
+<script src="js/funcscan.js?v=20261214b"></script>
+<script src="js/cloud.js?v=20261214b"></script>
+<script src="js/data.js?v=20261214b"></script>
+<script src="js/llm.js?v=20261214b"></script>
+<script src="js/graph.js?v=20261214b"></script>
+<script src="js/calculator.js?v=20261214b"></script>
+<script src="js/photo.js?v=20261214b"></script>
+<script src="js/practice.js?v=20261214b"></script>
+<script src="js/checkin.js?v=20261214b"></script>
+<script src="js/contest-factory.js?v=20261214b"></script>
+<script src="js/quiz.js?v=20261214b"></script>
+<script src="js/onboarding.js?v=20261214b"></script>
+<script src="js/app.js?v=20261214b"></script>
+</body>
+</html>

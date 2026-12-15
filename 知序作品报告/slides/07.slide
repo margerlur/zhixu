@@ -1,0 +1,47 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', padding: 0 }}>
+  <Box style={{ width: '100%', height: '100%', flexDirection: 'column' }}>
+    <Box style={{ height: 72, background: '#1E4FA8', flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', padding: '0 40px' }}>
+      <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 16 }}>
+        <Box style={{ background: '#FFFFFF', borderRadius: 4, padding: '4px 12px' }}><Text style={{ fontSize: 16, color: '#1E4FA8', fontWeight: 'bold' }}>02</Text></Box>
+        <Text style={{ fontSize: 26, color: '#FFFFFF', fontWeight: 'bold' }}>预处理与利用 — 三条数据流水线</Text>
+      </Box>
+      <Text style={{ fontSize: 14, color: '#C7D8F0' }}>知识整理线 · 真题入库线 · 练习生成线</Text>
+    </Box>
+    <Box style={{ flex: 1, padding: '18px 40px', flexDirection: 'column', gap: 12 }}>
+      {[
+        { name: '知识整理线', color: '#1E4FA8', steps: [['来源核对', '读取官方章节，记录 URL 与日期', '产物：来源档案'], ['结构化改写', '定义 + 条件 + 例子', '产物：知识卡正文'], ['例题复算', '自动化测试覆盖出处与计算', '产物：可信例题'], ['主题匹配', '随提问传给模型', '产物：讲解上下文']] },
+        { name: '真题入库线', color: '#3D7BD9', steps: [['仓库拉取', '真题 LaTeX / Markdown', '产物：原始试卷'], ['格式解析', '题干 / 选项 / 答案结构化', '产物：候选 JSON'], ['质量过滤', '损坏过滤 + 范围剔除', '产物：高置信题'], ['人工核验', '逐题推理核对', '产物：核验种子'], ['去重入库', 'fingerprint 冲突跳过', '产物：云端题库']] },
+        { name: '练习生成线', color: '#0E3F8C', steps: [['读取记录', '近期对话 / 错题 / 偏好', '产物：学习画像'], ['模型生成', '严格 JSON 契约', '产物：候选题目'], ['三层校验', '格式 / 去重 / 数值核算', '产物：合格练习'], ['持久化', '入库并标注核验状态', '产物：可复习记录']] }
+      ].map((line, idx) => (
+        <Box key={idx} style={{ flex: 1, flexDirection: 'row', gap: 12, alignItems: 'stretch' }}>
+          <Box style={{ width: 128, background: line.color, borderRadius: 8, alignItems: 'center', justifyContent: 'center', padding: 8 }}>
+            <Text style={{ fontSize: 20, color: '#FFFFFF', fontWeight: 'bold', textAlign: 'center' }}>{line.name}</Text>
+          </Box>
+          <Box style={{ flex: 1, flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+            {line.steps.map((s, i) => (
+              <Box key={i} style={{ flex: 1, height: '100%', flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+                <Box style={{ flex: 1, height: '100%', background: '#F7F9FC', border: '1px solid #D6DCE5', borderRadius: 8, padding: '12px 10px', flexDirection: 'column', justifyContent: 'center', gap: 6 }}>
+                  <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
+                    <Box style={{ width: 24, height: 24, borderRadius: 12, background: '#E8EFF8', alignItems: 'center', justifyContent: 'center' }}><Text style={{ fontSize: 13, color: '#1E4FA8', fontWeight: 'bold' }}>{i + 1}</Text></Box>
+                    <Text style={{ fontSize: 17, fontWeight: 'bold', color: '#0E3F8C' }}>{s[0]}</Text>
+                  </Box>
+                  <Text style={{ fontSize: 13, color: '#4A5568', lineHeight: 1.35 }}>{s[1]}</Text>
+                  <Text style={{ fontSize: 12, color: '#1E4FA8', fontWeight: 'bold', lineHeight: 1.3 }}>{s[2]}</Text>
+                </Box>
+                {i < line.steps.length - 1 && <Text style={{ fontSize: 20, color: '#3D7BD9', fontWeight: 'bold' }}>→</Text>}
+              </Box>
+            ))}
+          </Box>
+        </Box>
+      ))}
+      <Box style={{ height: 76, background: '#F0F5FC', border: '1px solid #D6DCE5', borderRadius: 8, padding: '10px 20px', flexDirection: 'row', alignItems: 'center', gap: 18 }}>
+        <Text style={{ fontSize: 17, fontWeight: 'bold', color: '#0E3F8C' }}>在 Agent 设计中的用途</Text>
+        <Text style={{ fontSize: 15, color: '#1A2230', lineHeight: 1.5, flex: 1 }}>知识线让讲解有出处、可复核；真题线扩充可信题库；练习线驱动 AI 现场定制出题。三条线共用云账号体系与事件日志，形成可追踪的数据链路。</Text>
+      </Box>
+    </Box>
+    <Box style={{ height: 40, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', padding: '0 40px', borderTop: '1px solid #E5E7EB' }}>
+      <Text style={{ fontSize: 14, color: '#8B97A8' }}>知序 · 高数学习室（高数教学 Agent）作品报告</Text>
+      <Text style={{ fontSize: 14, color: '#1E4FA8', fontWeight: 'bold' }}>07 / 22</Text>
+    </Box>
+  </Box>
+</Slide>

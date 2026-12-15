@@ -1,0 +1,57 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', padding: 0 }}>
+  <Box style={{ width: '100%', height: '100%', flexDirection: 'column' }}>
+    <Box style={{ height: 72, background: '#1E4FA8', flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', padding: '0 40px' }}>
+      <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 16 }}>
+        <Box style={{ background: '#FFFFFF', borderRadius: 4, padding: '4px 12px' }}><Text style={{ fontSize: 16, color: '#1E4FA8', fontWeight: 'bold' }}>02</Text></Box>
+        <Text style={{ fontSize: 26, color: '#FFFFFF', fontWeight: 'bold' }}>知识库内容（一）：知识卡与题库</Text>
+      </Box>
+      <Text style={{ fontSize: 14, color: '#C7D8F0' }}>11 条知识资源 + 155 道云端题库</Text>
+    </Box>
+    <Box style={{ flex: 1, padding: '18px 40px', flexDirection: 'column', gap: 14 }}>
+      <Box style={{ flexDirection: 'row', gap: 14, flex: 1 }}>
+        <Box style={{ flex: 3, background: '#F7F9FC', border: '1px solid #D6DCE5', borderRadius: 8, padding: '18px 22px', flexDirection: 'column', gap: 10 }}>
+          <Text style={{ fontSize: 21, fontWeight: 'bold', color: '#0E3F8C' }}>高数知识库：11 条知识资源</Text>
+          <Box style={{ flexDirection: 'row', gap: 10 }}>
+            {[['极限', '基础卡 · 等价无穷小 · 洛必达法则'], ['导数', '基础卡 · 中值定理 · 泰勒展开'], ['积分', '基础卡 · 换元积分 · 分部积分']].map((k, i) => (
+              <Box key={i} style={{ flex: 1, background: '#E8EFF8', borderRadius: 6, padding: '10px 14px', flexDirection: 'column', gap: 4 }}>
+                <Text style={{ fontSize: 17, fontWeight: 'bold', color: '#1E4FA8' }}>{k[0]}</Text>
+                <Text style={{ fontSize: 13, color: '#4A5568', lineHeight: 1.45 }}>{k[1]}</Text>
+              </Box>
+            ))}
+          </Box>
+          <Text style={{ fontSize: 15, color: '#1A2230', lineHeight: 1.55 }}>另有 2 张导航卡：同济教材 / 官方慕课导航、宋浩高数视频课程导航（仅书目与外链，非内容导入）。</Text>
+          <Text style={{ fontSize: 15, fontWeight: 'bold', color: '#0E3F8C' }}>每张知识卡的结构</Text>
+          <Text style={{ fontSize: 14, color: '#1A2230', lineHeight: 1.6 }}>· 数学定义（逐项标注条件）　· 直观解释与反例　· 例题（经复算核对）
+            <br />· 来源标题、URL、查阅日期、许可、复核状态
+            <br />· 口诀层：每卡配一句口诀 + 一句话总结，默认只显示两行，正文收进「深入了解」</Text>
+          <Box style={{ background: '#FFFFFF', border: '1px dashed #3D7BD9', borderRadius: 6, padding: '8px 14px' }}>
+            <Text style={{ fontSize: 13, color: '#1E4FA8', lineHeight: 1.5 }}>口诀示例（极限基础卡）：「ε 定误差，δ 管输入；δ 只挑一次，不许偷看 x。」——缩写记不住，顺口溜才记得住。</Text>
+          </Box>
+        </Box>
+        <Box style={{ flex: 2, background: '#F0F5FC', border: '1px solid #D6DCE5', borderRadius: 8, padding: '18px 22px', flexDirection: 'column', gap: 8 }}>
+          <Text style={{ fontSize: 21, fontWeight: 'bold', color: '#0E3F8C' }}>云端题库 question_bank：155 道</Text>
+          <Box style={{ flexDirection: 'row', gap: 10 }}>
+            {[['71', '极限'], ['46', '积分'], ['36', '导数']].map((n, i) => (
+              <Box key={i} style={{ flex: 1, background: '#FFFFFF', border: '1px solid #D6DCE5', borderRadius: 6, padding: '8px 0', alignItems: 'center', gap: 2 }}>
+                <Text style={{ fontSize: 30, fontWeight: 'bold', color: '#1E4FA8' }}>{n[0]}</Text>
+                <Text style={{ fontSize: 14, color: '#4A5568' }}>{n[1]}</Text>
+              </Box>
+            ))}
+          </Box>
+          <Text style={{ fontSize: 14, color: '#1A2230', lineHeight: 1.55 }}>另有 2 道 2026-10 人工核验的考研真题种子（曲线积分 / 微分方程），四选一为主，判分走云端 RPC，作答期不下发答案。</Text>
+          <Text style={{ fontSize: 14, color: '#1A2230', lineHeight: 1.55 }}>每道题带 prompt / choices / answer / explanation / topic / difficulty / fingerprint（去重键）/ source（出处标注）。</Text>
+        </Box>
+      </Box>
+      <Box style={{ height: 128, background: '#FFFFFF', border: '1px solid #D6DCE5', borderRadius: 8, padding: '12px 22px', flexDirection: 'column', gap: 4 }}>
+        <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#0E3F8C' }}>诚实边界</Text>
+        <Text style={{ fontSize: 15, color: '#1A2230', lineHeight: 1.6 }}>· 自编内容明确标注「自编」，不虚构教材页码；导航数量不当作全文知识规模
+          <br />· 复核为维护者核查与例题复算，无独立教师审定；真题种子逐题人工核验，存疑不入库
+          <br />· 模型按主题筛选对应卡片作为参考材料传入，讲解可回答「为什么选用这张卡」</Text>
+      </Box>
+    </Box>
+    <Box style={{ height: 40, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', padding: '0 40px', borderTop: '1px solid #E5E7EB' }}>
+      <Text style={{ fontSize: 14, color: '#8B97A8' }}>知序 · 高数学习室（高数教学 Agent）作品报告</Text>
+      <Text style={{ fontSize: 14, color: '#1E4FA8', fontWeight: 'bold' }}>05 / 22</Text>
+    </Box>
+  </Box>
+</Slide>

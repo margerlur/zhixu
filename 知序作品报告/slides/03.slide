@@ -1,0 +1,59 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', padding: 0 }}>
+  <Box style={{ width: '100%', height: '100%', flexDirection: 'column' }}>
+    <Box style={{ height: 72, background: '#1E4FA8', flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', padding: '0 40px' }}>
+      <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 16 }}>
+        <Box style={{ background: '#FFFFFF', borderRadius: 4, padding: '4px 12px' }}><Text style={{ fontSize: 16, color: '#1E4FA8', fontWeight: 'bold' }}>01</Text></Box>
+        <Text style={{ fontSize: 26, color: '#FFFFFF', fontWeight: 'bold' }}>作品背景与说明</Text>
+      </Box>
+      <Text style={{ fontSize: 14, color: '#C7D8F0' }}>知序 · 高数学习室</Text>
+    </Box>
+    <Box style={{ flex: 1, padding: '16px 40px', flexDirection: 'column', gap: 14 }}>
+      <Box style={{ flexDirection: 'row', gap: 16, height: 150 }}>
+        {[['看不懂', '定义读了几遍，仍说不清意思；符号看懂，概念没建立。'],
+          ['不会做', '例题看着都会，换一道无从下手；方法迁移断档。'],
+          ['忘得快', '错题散在笔记里，复习时找不到当时的卡点。']].map((it, i) => (
+          <Box key={i} style={{ flex: 1, background: '#F7F9FC', border: '1px solid #D6DCE5', borderRadius: 8, padding: '18px 22px', flexDirection: 'column', gap: 8 }}>
+            <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+              <Box style={{ width: 34, height: 34, borderRadius: 17, background: '#1E4FA8', alignItems: 'center', justifyContent: 'center' }}>
+                <Text style={{ fontSize: 17, color: '#FFFFFF', fontWeight: 'bold' }}>{i + 1}</Text>
+              </Box>
+              <Text style={{ fontSize: 24, fontWeight: 'bold', color: '#0E3F8C' }}>{it[0]}</Text>
+            </Box>
+            <Text style={{ fontSize: 17, color: '#4A5568', lineHeight: 1.55 }}>{it[1]}</Text>
+          </Box>
+        ))}
+      </Box>
+      <Box style={{ flexDirection: 'row', gap: 16, flex: 1 }}>
+        <Box style={{ flex: 3, background: '#F0F5FC', border: '1px solid #D6DCE5', borderRadius: 8, padding: '20px 24px', flexDirection: 'column', gap: 10 }}>
+          <Text style={{ fontSize: 22, fontWeight: 'bold', color: '#0E3F8C' }}>作品是什么</Text>
+          <Text style={{ fontSize: 17, color: '#1A2230', lineHeight: 1.65 }}>
+            「知序 · 高数学习室」是一个面向大学高等数学（极限、导数、积分）的<span style={{ fontWeight: 'bold', color: '#1E4FA8' }}>教学 Agent 网站</span>：学生在浏览器登录后与 AI 教师对话，并配合知识卡、随堂练习、整卷测评、错题复习、函数图表与科学计算器完成学习闭环。
+          </Text>
+          <Text style={{ fontSize: 17, color: '#1A2230', lineHeight: 1.65 }}>
+            技术形态：<span style={{ fontWeight: 'bold' }}>纯静态前端 + WorkBuddyCloud 云服务</span>（Supabase 云数据库、微信扫码 / 邮箱登录、LLM 流式网关按需调用）；全中文界面，支持明暗主题与手机端整屏适配；判分在云端受控侧执行，作答期间不下发答案。
+          </Text>
+          <Text style={{ fontSize: 15, color: '#4A5568', lineHeight: 1.55 }}>上述三个困境为产品设计出发点（需求假设），非学生问卷结论。</Text>
+        </Box>
+        <Box style={{ flex: 2, background: '#FFFFFF', border: '1px solid #D6DCE5', borderRadius: 8, padding: '20px 24px', flexDirection: 'column', gap: 10 }}>
+          <Text style={{ fontSize: 22, fontWeight: 'bold', color: '#0E3F8C' }}>参考来源</Text>
+          {[['OpenStax Calculus Volume 1', 'CC BY-NC-SA 4.0 官方教材，章节链接可在应用内核对'],
+            ['同济大学官方慕课与教材书目', '知识体系参照，导航卡仅书目与外链'],
+            ['宋浩《高等数学》视频课程', '讲解节奏参照，导航卡仅书目与外链'],
+            ['近五年考研数学（数一二三）与全国大学生数学竞赛真题', '2026-10 新增，用于归纳出题规律']].map((r, i) => (
+            <Box key={i} style={{ flexDirection: 'column', gap: 2, paddingBottom: 6, borderBottom: i < 3 ? '1px dashed #E5E7EB' : 'none' }}>
+              <Text style={{ fontSize: 16, fontWeight: 'bold', color: '#1A2230' }}>{r[0]}</Text>
+              <Text style={{ fontSize: 14, color: '#4A5568', lineHeight: 1.45 }}>{r[1]}</Text>
+            </Box>
+          ))}
+        </Box>
+      </Box>
+      <Box style={{ height: 50, background: '#0E3F8C', borderRadius: 8, alignItems: 'center', justifyContent: 'center' }}>
+        <Text style={{ fontSize: 18, color: '#FFFFFF', fontWeight: 'bold' }}>设计出发点：把提问、理解、练习和复习连接起来——让一个卡住的问题，变成可以继续的学习过程</Text>
+      </Box>
+    </Box>
+    <Box style={{ height: 40, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', padding: '0 40px', borderTop: '1px solid #E5E7EB' }}>
+      <Text style={{ fontSize: 14, color: '#8B97A8' }}>知序 · 高数学习室（高数教学 Agent）作品报告</Text>
+      <Text style={{ fontSize: 14, color: '#1E4FA8', fontWeight: 'bold' }}>03 / 22</Text>
+    </Box>
+  </Box>
+</Slide>

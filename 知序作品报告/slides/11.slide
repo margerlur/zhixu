@@ -1,0 +1,50 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', padding: 0 }}>
+  <Box style={{ width: '100%', height: '100%', flexDirection: 'column' }}>
+    <Box style={{ height: 72, background: '#1E4FA8', flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', padding: '0 40px' }}>
+      <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 16 }}>
+        <Box style={{ background: '#FFFFFF', borderRadius: 4, padding: '4px 12px' }}><Text style={{ fontSize: 16, color: '#1E4FA8', fontWeight: 'bold' }}>03</Text></Box>
+        <Text style={{ fontSize: 26, color: '#FFFFFF', fontWeight: 'bold' }}>问题理解与逻辑论证 — 分析流程思维导图</Text>
+      </Box>
+      <Text style={{ fontSize: 14, color: '#C7D8F0' }}>采集 → 预处理 → 分析 → 应用反馈</Text>
+    </Box>
+    <Box style={{ flex: 1, padding: '16px 40px', flexDirection: 'column', gap: 12 }}>
+      <Box style={{ flex: 1, position: 'relative', background: '#F7F9FC', border: '1px solid #D6DCE5', borderRadius: 8 }}>
+        <svg width={1200} height={470} viewBox='0 0 1200 470' style={{ position: 'absolute', top: 0, left: 0 }}>
+          <path d='M460 215 C410 215 420 105 372 105' fill='none' stroke='#3D7BD9' strokeWidth='4' />
+          <path d='M460 255 C410 255 420 375 372 375' fill='none' stroke='#3D7BD9' strokeWidth='4' />
+          <path d='M740 215 C790 215 780 105 828 105' fill='none' stroke='#3D7BD9' strokeWidth='4' />
+          <path d='M740 255 C790 255 780 375 828 375' fill='none' stroke='#3D7BD9' strokeWidth='4' />
+          <circle cx='460' cy='215' r='6' fill='#1E4FA8' /><circle cx='460' cy='255' r='6' fill='#1E4FA8' />
+          <circle cx='740' cy='215' r='6' fill='#1E4FA8' /><circle cx='740' cy='255' r='6' fill='#1E4FA8' />
+        </svg>
+        <Box style={{ position: 'absolute', left: 460, top: 175, width: 280, height: 120, background: '#0E3F8C', borderRadius: 12, alignItems: 'center', justifyContent: 'center', padding: 12, gap: 6 }}>
+          <Text style={{ fontSize: 24, color: '#FFFFFF', fontWeight: 'bold', textAlign: 'center' }}>高数教学 Agent</Text>
+          <Text style={{ fontSize: 17, color: '#C7D8F0' }}>数据驱动的迭代闭环</Text>
+        </Box>
+        {[
+          { x: 20, y: 20, n: '01', title: '数据采集', body: '云端事件日志 + 权威知识源 + 考研/竞赛真题仓库', tag: '输入：378 条真实事件' },
+          { x: 20, y: 290, n: '02', title: '预处理', body: '结构化知识卡 + 三层校验 + 数值核算 + 真题损坏过滤', tag: '产物：可信知识与题目' },
+          { x: 828, y: 20, n: '03', title: '分析', body: '规则匹配 + 行为统计 + 可信度分层 + 独立数值验证', tag: '发现：质量闸门关鍵卡点' },
+          { x: 828, y: 290, n: '04', title: '应用与反馈', body: '讲解 / 出题 / 错题回流；以失败与降档事件驱动版本迭代', tag: '输出：fix1–fix13 连续修复' }
+        ].map((c, i) => (
+          <Box key={i} style={{ position: 'absolute', left: c.x, top: c.y, width: 352, height: 170, background: '#FFFFFF', border: '2px solid #3D7BD9', borderRadius: 10, padding: '14px 18px', flexDirection: 'column', gap: 8 }}>
+            <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+              <Box style={{ width: 34, height: 34, borderRadius: 17, background: '#1E4FA8', alignItems: 'center', justifyContent: 'center' }}><Text style={{ fontSize: 15, color: '#FFFFFF', fontWeight: 'bold' }}>{c.n}</Text></Box>
+              <Text style={{ fontSize: 22, color: '#0E3F8C', fontWeight: 'bold' }}>{c.title}</Text>
+            </Box>
+            <Text style={{ fontSize: 15, color: '#1A2230', lineHeight: 1.5, flex: 1 }}>{c.body}</Text>
+            <Text style={{ fontSize: 13, color: '#1E4FA8', fontWeight: 'bold' }}>{c.tag}</Text>
+          </Box>
+        ))}
+      </Box>
+      <Box style={{ height: 62, background: '#F0F5FC', border: '1px solid #D6DCE5', borderRadius: 8, flexDirection: 'row', alignItems: 'center', padding: '0 20px', gap: 16 }}>
+        <Text style={{ fontSize: 17, fontWeight: 'bold', color: '#0E3F8C' }}>闭环逻辑</Text>
+        <Text style={{ fontSize: 15, color: '#1A2230', lineHeight: 1.45 }}>不是一次性「喂数据」，而是每次真实使用都沉淀为事件；失败、拒绝与降档再次进入分析，成为下一轮规则与 prompt 的修订依据。</Text>
+      </Box>
+    </Box>
+    <Box style={{ height: 40, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', padding: '0 40px', borderTop: '1px solid #E5E7EB' }}>
+      <Text style={{ fontSize: 14, color: '#8B97A8' }}>知序 · 高数学习室（高数教学 Agent）作品报告</Text>
+      <Text style={{ fontSize: 14, color: '#1E4FA8', fontWeight: 'bold' }}>11 / 22</Text>
+    </Box>
+  </Box>
+</Slide>

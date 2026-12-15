@@ -1,0 +1,56 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', padding: 0 }}>
+  <Box style={{ width: '100%', height: '100%', flexDirection: 'column' }}>
+    <Box style={{ height: 72, background: '#1E4FA8', flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', padding: '0 40px' }}>
+      <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 16 }}>
+        <Box style={{ background: '#FFFFFF', borderRadius: 4, padding: '4px 12px' }}><Text style={{ fontSize: 16, color: '#1E4FA8', fontWeight: 'bold' }}>02</Text></Box>
+        <Text style={{ fontSize: 26, color: '#FFFFFF', fontWeight: 'bold' }}>知识库内容（二）：出题规律原型库</Text>
+      </Box>
+      <Text style={{ fontSize: 14, color: '#C7D8F0' }}>57 条原型卡 · 参考而非照搬</Text>
+    </Box>
+    <Box style={{ flex: 1, padding: '18px 40px', flexDirection: 'column', gap: 14 }}>
+      <Box style={{ flexDirection: 'row', gap: 14, height: 140 }}>
+        {[['57', '条出题规律原型卡', '覆盖极限/导数/积分/多元/级数/微分方程/证明'],
+          ['43', '条竞赛真题原型', '从全国大学生数学竞赛真题归纳'],
+          ['14', '条考研/竞赛套路卡', '2026-10-22 新增，近五年考研高频套路'],
+          ['53', '项合规断言全通过', 'test-contest-refs.js 自动体检']].map((it, i) => (
+          <Box key={i} style={{ flex: 1, background: '#F0F5FC', border: '1px solid #D6DCE5', borderRadius: 8, padding: '12px 18px', flexDirection: 'column', gap: 4 }}>
+            <Text style={{ fontSize: 32, fontWeight: 'bold', color: '#1E4FA8' }}>{it[0]}</Text>
+            <Text style={{ fontSize: 16, fontWeight: 'bold', color: '#0E3F8C' }}>{it[1]}</Text>
+            <Text style={{ fontSize: 13, color: '#4A5568', lineHeight: 1.4 }}>{it[2]}</Text>
+          </Box>
+        ))}
+      </Box>
+      <Box style={{ flexDirection: 'row', gap: 14, flex: 1 }}>
+        <Box style={{ flex: 3, background: '#F7F9FC', border: '1px solid #D6DCE5', borderRadius: 8, padding: '16px 22px', flexDirection: 'column', gap: 8 }}>
+          <Text style={{ fontSize: 20, fontWeight: 'bold', color: '#0E3F8C' }}>每张原型卡只存「怎么出」，不存「原题与答案」</Text>
+          <Box style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
+            {['主题 topic', '档位 level', '出处 source', '题型结构 shape', '手法链 moves', '难点变形 twist', '答案形态 answerForm', '核验方式 verify'].map((t, i) => (
+              <Box key={i} style={{ background: '#E8EFF8', borderRadius: 14, padding: '5px 14px' }}><Text style={{ fontSize: 14, color: '#1E4FA8', fontWeight: 'bold' }}>{t}</Text></Box>
+            ))}
+          </Box>
+          <Box style={{ background: '#FFFFFF', border: '1px solid #D6DCE5', borderRadius: 6, padding: '10px 14px', flexDirection: 'column', gap: 3 }}>
+            <Text style={{ fontSize: 14, fontWeight: 'bold', color: '#0E3F8C' }}>原型卡示例（ky-limit-mix · 考研极限高频套路）</Text>
+            <Text style={{ fontSize: 13, color: '#1A2230', lineHeight: 1.5 }}>结构：0/0 型极限，分子分母含复合函数，需等价无穷小+洛必达+泰勒混合；
+              <br />难点：二阶项常互相抵消，必须展到三阶拿到首个非零项；
+              <br />核验：取 x=1e-2、1e-3 各算一次比值，应稳定到同一极限。</Text>
+          </Box>
+          <Text style={{ fontSize: 13, color: '#4A5568', lineHeight: 1.45 }}>手法链取自统一词表 MOVES（等价无穷小 / 洛必达 / 泰勒展开 / 夹逼 / 单调有界 / 中值定理等），保证可抽检、可统计。</Text>
+        </Box>
+        <Box style={{ flex: 2, background: '#FFFFFF', border: '1px solid #D6DCE5', borderRadius: 8, padding: '16px 22px', flexDirection: 'column', gap: 8 }}>
+          <Text style={{ fontSize: 20, fontWeight: 'bold', color: '#0E3F8C' }}>在出题中的用法</Text>
+          <Text style={{ fontSize: 15, color: '#1A2230', lineHeight: 1.6 }}>· 只向<span style={{ fontWeight: 'bold', color: '#1E4FA8' }}>冲刺 / 巅峰</span>两个高档位注入（练习 4 条 / 整卷 3 条，随机抽样）
+            <br />· 注入的是「题型结构 + 手法链 + 核验方式」，prompt 明确「参考而非照搬」
+            <br />· 七类主题各 ≥3 条，保证抽样多样性
+            <br />· 卡片不含原题与答案，从源头避免「泄题」与版权风险</Text>
+          <Box style={{ background: '#0E3F8C', borderRadius: 6, padding: '10px 14px' }}>
+            <Text style={{ fontSize: 14, color: '#FFFFFF', lineHeight: 1.5 }}>效果：AI 现场出题从「自由发挥」变成「按真题套路出招」，高难档题型结构更贴近真实考试。</Text>
+          </Box>
+        </Box>
+      </Box>
+    </Box>
+    <Box style={{ height: 40, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', padding: '0 40px', borderTop: '1px solid #E5E7EB' }}>
+      <Text style={{ fontSize: 14, color: '#8B97A8' }}>知序 · 高数学习室（高数教学 Agent）作品报告</Text>
+      <Text style={{ fontSize: 14, color: '#1E4FA8', fontWeight: 'bold' }}>06 / 22</Text>
+    </Box>
+  </Box>
+</Slide>

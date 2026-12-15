@@ -1,0 +1,45 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', padding: 0 }}>
+  <Box style={{ width: '100%', height: '100%', flexDirection: 'column' }}>
+    <Box style={{ height: 72, background: '#1E4FA8', flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', padding: '0 40px' }}>
+      <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 16 }}>
+        <Box style={{ background: '#FFFFFF', borderRadius: 4, padding: '4px 12px' }}><Text style={{ fontSize: 16, color: '#1E4FA8', fontWeight: 'bold' }}>06</Text></Box>
+        <Text style={{ fontSize: 26, color: '#FFFFFF', fontWeight: 'bold' }}>提示词示例与输出结果</Text>
+      </Box>
+      <Text style={{ fontSize: 14, color: '#C7D8F0' }}>三个真实可用的提问示例 · 输出形态与能力对应</Text>
+    </Box>
+    <Box style={{ flex: 1, padding: '18px 40px', flexDirection: 'column', gap: 12 }}>
+      {[
+        ['示例 1 · 概念追问', '「洛必达法则的三个使用条件是什么？少一个条件时会怎样，给个反例。」',
+         '输出：条件逐条列出（0/0 或 ∞/∞、可导、导数比极限存在），配一个不满足条件的反例并说明失效原因；末尾附「想了解」的相邻知识点链接。'],
+        ['示例 2 · 解题分步', '「求 f(x)=x³-3x 的单调区间，请分步讲解。」',
+         '输出：符号与前提 → 求导 → 解临界点 → 分段判号 → 结论；每步带「就问这一步」追问入口，公式以 KaTeX 渲染（见第 20 页左图实截）。'],
+        ['示例 3 · 定制练习', '「给我出 3 道定积分换元法的进阶题，做完给我看解析。」',
+         '输出：按六档难度（进阶档）生成 3 题并进入练习页，提交后显示参考答案与逐步解析；生成题经格式校验与数值核算，解析标注核验状态。']
+      ].map((r, i) => (
+        <Box key={i} style={{ flex: 1, flexDirection: 'row', gap: 12, background: i % 2 === 0 ? '#F7F9FC' : '#FFFFFF', border: '1px solid #D6DCE5', borderRadius: 8, padding: '10px 16px' }}>
+          <Box style={{ width: 168, alignItems: 'center', justifyContent: 'center' }}>
+            <Box style={{ width: 152, background: '#0E3F8C', borderRadius: 6, padding: '10px 10px', flexDirection: 'column', gap: 2 }}>
+              <Text style={{ fontSize: 15, color: '#FFFFFF', fontWeight: 'bold', textAlign: 'center' }}>{r[0]}</Text>
+            </Box>
+          </Box>
+          <Box style={{ flex: 1, flexDirection: 'column', gap: 6, justifyContent: 'center', borderRight: '2px solid #D6DCE5', paddingRight: 14 }}>
+            <Text style={{ fontSize: 12, color: '#8B97A8', fontWeight: 'bold' }}>提示词</Text>
+            <Text style={{ fontSize: 14, color: '#1A2230', lineHeight: 1.5 }}>{r[1]}</Text>
+          </Box>
+          <Box style={{ flex: 1, flexDirection: 'column', gap: 6, justifyContent: 'center' }}>
+            <Text style={{ fontSize: 12, color: '#8B97A8', fontWeight: 'bold' }}>输出结果</Text>
+            <Text style={{ fontSize: 14, color: '#1A2230', lineHeight: 1.5 }}>{r[2]}</Text>
+          </Box>
+        </Box>
+      ))}
+      <Box style={{ height: 52, background: '#F0F5FC', border: '1px solid #D6DCE5', borderRadius: 6, padding: '0 20px', flexDirection: 'row', alignItems: 'center', gap: 14 }}>
+        <Text style={{ fontSize: 15, color: '#0E3F8C', fontWeight: 'bold' }}>提示</Text>
+        <Text style={{ fontSize: 14, color: '#4A5568' }}>三个示例分别对应「问概念 → 看推导 → 做练习」的学习路径；也可以直接拍照识题、说「出一张冲刺档模拟卷」或「复习我的错题」。</Text>
+      </Box>
+    </Box>
+    <Box style={{ height: 40, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', padding: '0 40px', borderTop: '1px solid #E5E7EB' }}>
+      <Text style={{ fontSize: 14, color: '#8B97A8' }}>知序 · 高数学习室（高数教学 Agent）作品报告</Text>
+      <Text style={{ fontSize: 14, color: '#1E4FA8', fontWeight: 'bold' }}>21 / 22</Text>
+    </Box>
+  </Box>
+</Slide>

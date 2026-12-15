@@ -1,0 +1,35 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', padding: 0 }}>
+  <Box style={{ width: '100%', height: '100%', flexDirection: 'row' }}>
+    <Box style={{ width: 400, background: '#0E3F8C', flexDirection: 'column', justifyContent: 'center', padding: '0 48px', gap: 14 }}>
+      <Text style={{ fontSize: 20, color: '#9DB9E8', letterSpacing: 4, fontWeight: 'bold' }}>CONTENTS</Text>
+      <Text style={{ fontSize: 52, color: '#FFFFFF', fontWeight: 'bold' }}>目录</Text>
+      <Box style={{ width: 72, height: 4, background: '#3D7BD9' }} />
+      <Text style={{ fontSize: 16, color: '#C7D8F0', lineHeight: 1.7 }}>知序 · 高数学习室
+        <br />高数教学 AI Agent 作品报告
+        <br />共 22 页</Text>
+    </Box>
+    <Box style={{ flex: 1, flexDirection: 'column', padding: '30px 56px 24px 56px', gap: 14 }}>
+      {[['01', '作品背景与说明', '三个自学困境 · 参考来源', 'P3'],
+        ['02', '数据收集与处理', '数据来源 · 知识库内容 · 预处理与利用', 'P4–P8'],
+        ['03', '分析过程', '分析方法选择 · 问题理解与逻辑论证', 'P9–P12'],
+        ['04', '创新性与独特视角', '两大创新点 · 四学科交叉', 'P13–P14'],
+        ['05', '结果解释与建议', '结果解读 · 问题与建议 · 风险识别与应对', 'P15–P19'],
+        ['06', '应用结果呈现', '对话界面 · 提示词示例 · 入口链接', 'P20–P22']].map((it, i) => (
+        <Box key={i} style={{ flex: 1, width: '100%', flexDirection: 'row', alignItems: 'center', gap: 22, padding: '14px 22px', background: i % 2 === 0 ? '#F7F9FC' : '#FFFFFF', border: '1px solid #E5E7EB', borderRadius: 8 }}>
+          <Box style={{ width: 60, height: 60, background: '#1E4FA8', borderRadius: 6, alignItems: 'center', justifyContent: 'center' }}>
+            <Text style={{ fontSize: 26, color: '#FFFFFF', fontWeight: 'bold' }}>{it[0]}</Text>
+          </Box>
+          <Box style={{ flex: 1, flexDirection: 'column', gap: 2 }}>
+            <Text style={{ fontSize: 24, color: '#0E3F8C', fontWeight: 'bold' }}>{it[1]}</Text>
+            <Text style={{ fontSize: 15, color: '#4A5568' }}>{it[2]}</Text>
+          </Box>
+          <Text style={{ fontSize: 16, color: '#8B97A8', fontWeight: 'bold' }}>{it[3]}</Text>
+        </Box>
+      ))}
+      <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', padding: '12px 22px', background: '#0E3F8C', borderRadius: 8 }}>
+        <Text style={{ fontSize: 15, color: '#FFFFFF' }}>教学范围：极限 · 导数 · 积分　｜　线上：https://calculus-ai-teacher.app.workbuddy.host/</Text>
+        <Text style={{ fontSize: 15, color: '#FFFFFF', fontWeight: 'bold' }}>2026-11-02</Text>
+      </Box>
+    </Box>
+  </Box>
+</Slide>

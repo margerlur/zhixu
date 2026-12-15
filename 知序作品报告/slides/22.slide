@@ -1,0 +1,40 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', padding: 0 }}>
+  <Box style={{ width: '100%', height: '100%', flexDirection: 'column' }}>
+    <Box style={{ height: 72, background: '#1E4FA8', flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', padding: '0 40px' }}>
+      <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 16 }}>
+        <Box style={{ background: '#FFFFFF', borderRadius: 4, padding: '4px 12px' }}><Text style={{ fontSize: 16, color: '#1E4FA8', fontWeight: 'bold' }}>06</Text></Box>
+        <Text style={{ fontSize: 26, color: '#FFFFFF', fontWeight: 'bold' }}>Agent 智能体网址与使用入口</Text>
+      </Box>
+      <Text style={{ fontSize: 14, color: '#C7D8F0' }}>线上环境 · 账号密码即可进入</Text>
+    </Box>
+    <Box style={{ flex: 1, padding: '40px 40px', flexDirection: 'column', gap: 26, alignItems: 'center', justifyContent: 'space-evenly' }}>
+      <Text style={{ fontSize: 30, fontWeight: 'bold', color: '#0E3F8C' }}>知序 · 高数学习室</Text>
+      <Text style={{ fontSize: 16, color: '#4A5568' }}>高数教学 AI Agent · 版本 1.15fix13 · 数据截至 2026-11-02</Text>
+      <Box style={{ background: '#F0F5FC', border: '2px solid #1E4FA8', borderRadius: 10, padding: '28px 64px', flexDirection: 'column', alignItems: 'center', gap: 8 }}>
+        <Text style={{ fontSize: 16, color: '#4A5568' }}>Agent 智能体网址</Text>
+        <Text style={{ fontSize: 28, color: '#1E4FA8', fontWeight: 'bold' }}>https://calculus-ai-teacher.app.workbuddy.host/</Text>
+        <Text style={{ fontSize: 13, color: '#8B97A8' }}>支持手机号 / 邮箱 / 微信登录；评审可用「邮箱 + 密码」账号直接进入（登录页不提供一键进入）</Text>
+      </Box>
+      <Box style={{ flexDirection: 'row', gap: 14, marginTop: 6 }}>
+        {['AI 分步讲解与逐步追问', '六档难度定制练习', '知识卡 + 口诀记忆', '错题本与复习闭环', '函数图像可视化'].map((t, i) => (
+          <Box key={i} style={{ background: '#FFFFFF', border: '1px solid #D6DCE5', borderRadius: 20, padding: '8px 18px' }}>
+            <Text style={{ fontSize: 15, color: '#1E4FA8', fontWeight: 'bold' }}>{t}</Text>
+          </Box>
+        ))}
+      </Box>
+      <Box style={{ flexDirection: 'row', gap: 16, width: '82%' }}>
+        {[['30', '注册账号（含学习档案）'], ['155', '云端题库（含 3 道人工核验真题）'], ['57', '竞赛原型卡注入出题'], ['1670 项', '自动化回归全绿']].map((s, i) => (
+          <Box key={i} style={{ flex: 1, background: '#F7F9FC', border: '1px solid #D6DCE5', borderRadius: 8, padding: '16px 12px', flexDirection: 'column', alignItems: 'center', gap: 4 }}>
+            <Text style={{ fontSize: 24, color: '#0E3F8C', fontWeight: 'bold' }}>{s[0]}</Text>
+            <Text style={{ fontSize: 13, color: '#4A5568' }}>{s[1]}</Text>
+          </Box>
+        ))}
+      </Box>
+      <Text style={{ fontSize: 16, color: '#8B97A8', marginTop: 14 }}>—— 感谢评审 · 欢迎体验 ——</Text>
+    </Box>
+    <Box style={{ height: 40, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', padding: '0 40px', borderTop: '1px solid #E5E7EB' }}>
+      <Text style={{ fontSize: 14, color: '#8B97A8' }}>知序 · 高数学习室（高数教学 Agent）作品报告</Text>
+      <Text style={{ fontSize: 15, color: '#1E4FA8', fontWeight: 'bold' }}>22 / 22</Text>
+    </Box>
+  </Box>
+</Slide>

@@ -1,0 +1,39 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', padding: 0 }}>
+  <Box style={{ width: '100%', height: '100%', flexDirection: 'column' }}>
+    <Box style={{ height: 72, background: '#1E4FA8', flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', padding: '0 40px' }}>
+      <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 16 }}>
+        <Box style={{ background: '#FFFFFF', borderRadius: 4, padding: '4px 12px' }}><Text style={{ fontSize: 16, color: '#1E4FA8', fontWeight: 'bold' }}>02</Text></Box>
+        <Text style={{ fontSize: 26, color: '#FFFFFF', fontWeight: 'bold' }}>预处理与利用 — 技术手段与用途</Text>
+      </Box>
+      <Text style={{ fontSize: 14, color: '#C7D8F0' }}>工具 · API · 受控数据链路</Text>
+    </Box>
+    <Box style={{ flex: 1, padding: '18px 40px', flexDirection: 'column', gap: 12 }}>
+      <Box style={{ height: 48, background: '#F0F5FC', borderRadius: 8, flexDirection: 'row', alignItems: 'center', padding: '0 18px' }}>
+        <Text style={{ fontSize: 17, color: '#0E3F8C', fontWeight: 'bold' }}>核心问题：获取的数据如何变成 Agent 可审计、可复用的能力？</Text>
+      </Box>
+      <Box style={{ flex: 1 }}>
+        <Table
+          style={{ width: '100%', height: '100%' }}
+          defaultTextStyle={{ fontSize: 15, textAlign: 'left', color: '#1A2230' }}
+          defaultCellStyle={{ padding: 10, border: { left: { width: 1, color: '#D6DCE5' }, right: { width: 1, color: '#D6DCE5' }, top: { width: 1, color: '#D6DCE5' }, bottom: { width: 1, color: '#D6DCE5' } } }}
+          cells={[
+            [{ text: '工具 / 技术手段', textStyle: { bold: true, color: '#FFFFFF', fontSize: 16 }, cellStyle: { background: { color: '#0E3F8C' } } }, { text: '处理对象与关键做法', textStyle: { bold: true, color: '#FFFFFF', fontSize: 16 }, cellStyle: { background: { color: '#0E3F8C' } } }, { text: '在 Agent 设计中的用途', textStyle: { bold: true, color: '#FFFFFF', fontSize: 16 }, cellStyle: { background: { color: '#0E3F8C' } } }],
+            [{ text: 'kb_parse_kaoyan.js\nkb_build.js', textStyle: { bold: true, color: '#1E4FA8' } }, '真题 Markdown → 结构化 JSON → SQL；损坏过滤、范围剔除、fingerprint 去重', '把可信真题批量灌入 question_bank，重复执行不重复入库'],
+            [{ text: 'verifier.js 数值核算', textStyle: { bold: true, color: '#1E4FA8' } }, 'Simpson 积分 2000 区间、中心差分、递推迭代 2e4–1.28e6 次', '独立程序验证参考答案；wrong / broken 自动判退，不轻信模型自评'],
+            [{ text: 'LLM 流式网关', textStyle: { bold: true, color: '#1E4FA8' } }, 'stream:true；识别限流文案与 Retry-After，冷却重试；高难档切换强模型', '支撑对话、整卷生成、独立评级与逐项复核；避免失败被吞成通用错误'],
+            [{ text: '云数据库与 RPC', textStyle: { bold: true, color: '#1E4FA8' } }, '16 张云表（含题库与随堂测练）；行级权限与账号隔离；判分在受控侧执行', '持久化学习记录；作答期不下发答案，防止泄题与跨账号访问'],
+            [{ text: 'events 事件日志', textStyle: { bold: true, color: '#1E4FA8' } }, '记录提问、作答、出题成功 / 拒绝 / 失败 / 降档、打卡等 12 类事件', '行为统计的一手数据源，直接驱动难度编排与质量策略迭代']
+          ]}
+        />
+      </Box>
+      <Box style={{ height: 62, background: '#0E3F8C', borderRadius: 8, flexDirection: 'row', alignItems: 'center', padding: '0 20px', gap: 16 }}>
+        <Text style={{ fontSize: 16, color: '#FFFFFF', fontWeight: 'bold' }}>利用原则</Text>
+        <Text style={{ fontSize: 15, color: '#FFFFFF', lineHeight: 1.4 }}>所有数据产物都要能回答三个问题：从哪里来？怎样核验？在 Agent 的哪一步被使用？</Text>
+      </Box>
+    </Box>
+    <Box style={{ height: 40, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', padding: '0 40px', borderTop: '1px solid #E5E7EB' }}>
+      <Text style={{ fontSize: 14, color: '#8B97A8' }}>知序 · 高数学习室（高数教学 Agent）作品报告</Text>
+      <Text style={{ fontSize: 14, color: '#1E4FA8', fontWeight: 'bold' }}>08 / 22</Text>
+    </Box>
+  </Box>
+</Slide>

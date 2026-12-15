@@ -1,0 +1,2 @@
+KaTeX 0.16.47
+MIT license; copied from existing local installation, source unchanged.

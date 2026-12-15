@@ -1,0 +1,69 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', padding: 0 }}>
+  <Box style={{ width: '100%', height: '100%', flexDirection: 'column' }}>
+    <Box style={{ height: 72, background: '#1E4FA8', flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', padding: '0 40px' }}>
+      <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 16 }}>
+        <Box style={{ background: '#FFFFFF', borderRadius: 4, padding: '4px 12px' }}><Text style={{ fontSize: 16, color: '#1E4FA8', fontWeight: 'bold' }}>05</Text></Box>
+        <Text style={{ fontSize: 26, color: '#FFFFFF', fontWeight: 'bold' }}>风险识别与应对</Text>
+      </Box>
+      <Text style={{ fontSize: 14, color: '#C7D8F0' }}>两类主要风险 · 已落地的应对策略</Text>
+    </Box>
+    <Box style={{ flex: 1, padding: '20px 40px', flexDirection: 'column', gap: 14 }}>
+      <Box style={{ flex: 1, flexDirection: 'row', gap: 14 }}>
+        <Box style={{ flex: 1, border: '1px solid #D6DCE5', borderRadius: 8, flexDirection: 'column' }}>
+          <Box style={{ height: 52, background: '#B3402A', flexDirection: 'row', alignItems: 'center', padding: '0 20px', gap: 12 }}>
+            <Text style={{ fontSize: 19, color: '#FFFFFF', fontWeight: 'bold' }}>风险一：答案安全风险</Text>
+            <Text style={{ fontSize: 13, color: '#F5D9D2' }}>学生信任的核心资产</Text>
+          </Box>
+          <Box style={{ flex: 1, padding: '14px 20px', flexDirection: 'column', gap: 10, justifyContent: 'space-between' }}>
+            <Text style={{ fontSize: 15, color: '#1A2230', lineHeight: 1.55 }}><Text style={{ fontWeight: 'bold', color: '#B3402A' }}>风险描述：</Text>AI 讲解与生成题的答案若出错而未被发现，学生会带着错误理解复习，且错题本、练习卷会放大错误的影响面；外部来源（社区真题）还可能引入版权与准确性双重问题。</Text>
+            <Box style={{ background: '#FDF3F0', borderRadius: 6, padding: '10px 14px', flexDirection: 'column', gap: 6 }}>
+              <Text style={{ fontSize: 15, fontWeight: 'bold', color: '#B3402A' }}>应对策略</Text>
+              {['答案不由生成它的模型自评，一律经 verifier.js 独立数值核算或逐项复核，wrong/broken 拦截入库',
+                '作答期间不返回答案，判分在受控服务端完成；讲解附来源链接，标注可核验状态',
+                '社区来源只存「结构原型」不照搬原题，人工核验后才允许入库，缺失答案的题绝不臆造'].map((t, i) => (
+                <Box key={i} style={{ flexDirection: 'row', gap: 8, alignItems: 'flex-start' }}>
+                  <Text style={{ fontSize: 14, color: '#B3402A', fontWeight: 'bold' }}>{i + 1}.</Text>
+                  <Text style={{ fontSize: 14, color: '#1A2230', lineHeight: 1.5, flex: 1 }}>{t}</Text>
+                </Box>
+              ))}
+            </Box>
+            <Box style={{ background: '#FFFFFF', border: '1px solid #E5C7BF', borderRadius: 6, padding: '8px 14px', flexDirection: 'column', gap: 2 }}>
+              <Text style={{ fontSize: 14, fontWeight: 'bold', color: '#B3402A' }}>真实案例</Text>
+              <Text style={{ fontSize: 13, color: '#1A2230', lineHeight: 1.5 }}>手工验算 5 道巅峰档生成题，4 道参考答案错误 —— 正是这一发现推动了 verifier.js 数值核算的立项与落地。</Text>
+            </Box>
+            <Text style={{ fontSize: 13, color: '#4A5568', lineHeight: 1.5 }}><Text style={{ fontWeight: 'bold' }}>残余风险：</Text>含变上限积分+极限的题型无法数值化，只剩复核一道关 —— 此类题标注 unverified，并在 twice-unsure 规则下保守处理。</Text>
+          </Box>
+        </Box>
+        <Box style={{ flex: 1, border: '1px solid #D6DCE5', borderRadius: 8, flexDirection: 'column' }}>
+          <Box style={{ height: 52, background: '#8A6D1A', flexDirection: 'row', alignItems: 'center', padding: '0 20px', gap: 12 }}>
+            <Text style={{ fontSize: 19, color: '#FFFFFF', fontWeight: 'bold' }}>风险二：云端服务与数据安全风险</Text>
+            <Text style={{ fontSize: 13, color: '#F2E8C8' }}>可用性与隐私</Text>
+          </Box>
+          <Box style={{ flex: 1, padding: '14px 20px', flexDirection: 'column', gap: 10, justifyContent: 'space-between' }}>
+            <Text style={{ fontSize: 15, color: '#1A2230', lineHeight: 1.55 }}><Text style={{ fontWeight: 'bold', color: '#8A6D1A' }}>风险描述：</Text>应用依赖云端大模型网关与云数据库，网关限流/故障会直接中断出题；用户账号、对话与作答记录存储在云端，存在隐私与数据安全责任。</Text>
+            <Box style={{ background: '#FBF6E7', borderRadius: 6, padding: '10px 14px', flexDirection: 'column', gap: 6 }}>
+              <Text style={{ fontSize: 15, fontWeight: 'bold', color: '#8A6D1A' }}>应对策略</Text>
+              {['限流双形态识别 + Retry-After 冷却 + 固定题库保底，保证最坏情况下练习功能仍可用',
+                '数据访问隔离：用户只能读写自己的对话/作答/错题记录（owner_id 行级隔离）',
+                '账号密码 bcrypt 加密存储；临时测试账号用完即清理，管理员提升用完复原'].map((t, i) => (
+                <Box key={i} style={{ flexDirection: 'row', gap: 8, alignItems: 'flex-start' }}>
+                  <Text style={{ fontSize: 14, color: '#8A6D1A', fontWeight: 'bold' }}>{i + 1}.</Text>
+                  <Text style={{ fontSize: 14, color: '#1A2230', lineHeight: 1.5, flex: 1 }}>{t}</Text>
+                </Box>
+              ))}
+            </Box>
+            <Box style={{ background: '#FFFFFF', border: '1px solid #E3D5A8', borderRadius: 6, padding: '8px 14px', flexDirection: 'column', gap: 2 }}>
+              <Text style={{ fontSize: 14, fontWeight: 'bold', color: '#8A6D1A' }}>真实案例</Text>
+              <Text style={{ fontSize: 13, color: '#1A2230', lineHeight: 1.5 }}>线上实测 9 次大模型调用 7 次命中限流（其中 7 次为纯文案形态无错误码）—— 由此建立了双形态识别与冷却倒计时机制。</Text>
+            </Box>
+            <Text style={{ fontSize: 13, color: '#4A5568', lineHeight: 1.5 }}><Text style={{ fontWeight: 'bold' }}>残余风险：</Text>云端网关完全不可用时 AI 讲解亦不可用 —— 知识卡、口诀、题库练习等本地功能不受影响，可作为降级体验。</Text>
+          </Box>
+        </Box>
+      </Box>
+    </Box>
+    <Box style={{ height: 40, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', padding: '0 40px', borderTop: '1px solid #E5E7EB' }}>
+      <Text style={{ fontSize: 14, color: '#8B97A8' }}>知序 · 高数学习室（高数教学 Agent）作品报告</Text>
+      <Text style={{ fontSize: 14, color: '#1E4FA8', fontWeight: 'bold' }}>19 / 22</Text>
+    </Box>
+  </Box>
+</Slide>

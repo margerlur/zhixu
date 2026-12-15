@@ -1,0 +1,66 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', padding: 0 }}>
+  <Box style={{ width: '100%', height: '100%', flexDirection: 'column' }}>
+    <Box style={{ height: 72, background: '#1E4FA8', flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', padding: '0 40px' }}>
+      <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 16 }}>
+        <Box style={{ background: '#FFFFFF', borderRadius: 4, padding: '4px 12px' }}><Text style={{ fontSize: 16, color: '#1E4FA8', fontWeight: 'bold' }}>03</Text></Box>
+        <Text style={{ fontSize: 26, color: '#FFFFFF', fontWeight: 'bold' }}>问题理解 — 真实使用数据与关键卡点</Text>
+      </Box>
+      <Text style={{ fontSize: 14, color: '#C7D8F0' }}>云端事件日志 · 截至 2026-11-02</Text>
+    </Box>
+    <Box style={{ flex: 1, padding: '16px 40px', flexDirection: 'column', gap: 12 }}>
+      <Box style={{ height: 88, flexDirection: 'row', gap: 12 }}>
+        {[['30', '个账号'], ['122', '条对话消息'], ['65', '次作答 · 正确率 62%'], ['155', '道云端题库']].map((it, i) => (
+          <Box key={i} style={{ flex: 1, background: '#F0F5FC', border: '1px solid #D6DCE5', borderRadius: 8, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 10, padding: '0 12px' }}>
+            <Text style={{ fontSize: 32, fontWeight: 'bold', color: '#1E4FA8' }}>{it[0]}</Text>
+            <Text style={{ fontSize: 16, color: '#4A5568' }}>{it[1]}</Text>
+          </Box>
+        ))}
+      </Box>
+      <Box style={{ flex: 1, flexDirection: 'row', gap: 14 }}>
+        <Box style={{ flex: 3, background: '#F7F9FC', border: '1px solid #D6DCE5', borderRadius: 8, padding: 10, flexDirection: 'column' }}>
+          <Text style={{ fontSize: 17, fontWeight: 'bold', color: '#0E3F8C', padding: '0 8px' }}>功能事件分布（次数）：质量闸门是最频繁的一类事件</Text>
+          <Chart
+            style={{ flex: 1, minHeight: 280 }}
+            chartType='barChart'
+            barDirection='bar'
+            showLegend={false}
+            showDataLabels={true}
+            colors={['#1E4FA8']}
+            background='#F7F9FC'
+            axisColor='#4A5568'
+            dataLabelColor='#1A2230'
+            data={[
+              ['事件', '次数'],
+              ['练习作答', 67],
+              ['出题质量拒绝', 61],
+              ['出题成功', 58],
+              ['对话完成', 54],
+              ['出题失败', 35],
+              ['难度降档', 22],
+              ['打卡完成', 15],
+              ['拍照识别成功', 13],
+              ['追问这一步', 10]
+            ]}
+          />
+        </Box>
+        <Box style={{ flex: 2, background: '#F0F5FC', border: '1px solid #D6DCE5', borderRadius: 8, padding: '18px 22px', flexDirection: 'column', gap: 10 }}>
+          <Text style={{ fontSize: 21, fontWeight: 'bold', color: '#0E3F8C' }}>关键发现</Text>
+          <Box style={{ flexDirection: 'row', alignItems: 'flex-end', gap: 8 }}>
+            <Text style={{ fontSize: 58, fontWeight: 'bold', color: '#D9534F' }}>38%</Text>
+            <Text style={{ fontSize: 16, color: '#4A5568', paddingBottom: 8 }}>出题请求成功率</Text>
+          </Box>
+          <Text style={{ fontSize: 15, color: '#1A2230', lineHeight: 1.6 }}>成功 58 次，质量拒绝 61 次，失败 35 次。拒绝次数高于成功次数，说明「不将就不合格题」的规则在真实运行中<span style={{ fontWeight: 'bold', color: '#1E4FA8' }}>高频生效</span>。</Text>
+          <Text style={{ fontSize: 15, color: '#1A2230', lineHeight: 1.6 }}>对设计的指导意义：优先优化生成稳定性与可核验题型，而不是放宽质量闸门；降档 22 次也证明「保交付」策略确实被使用。</Text>
+          <Box style={{ background: '#FFFFFF', borderRadius: 6, padding: '8px 12px', border: '1px solid #D6DCE5' }}>
+            <Text style={{ fontSize: 13, color: '#4A5568', lineHeight: 1.45 }}>正确率 62% = 40 次正确 / 65 次作答。样本量仍小，只用于观察卡点，不用于推断成绩提升。</Text>
+          </Box>
+        </Box>
+      </Box>
+      <Text style={{ fontSize: 13, color: '#8B97A8' }}>数据来源：云端 events / attempts / messages / question_bank 表实测；函数绘图、计算器等纯浏览器功能不计入。</Text>
+    </Box>
+    <Box style={{ height: 40, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', padding: '0 40px', borderTop: '1px solid #E5E7EB' }}>
+      <Text style={{ fontSize: 14, color: '#8B97A8' }}>知序 · 高数学习室（高数教学 Agent）作品报告</Text>
+      <Text style={{ fontSize: 14, color: '#1E4FA8', fontWeight: 'bold' }}>10 / 22</Text>
+    </Box>
+  </Box>
+</Slide>

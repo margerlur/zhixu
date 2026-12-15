@@ -1,0 +1,60 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', padding: 0 }}>
+  <Box style={{ width: '100%', height: '100%', flexDirection: 'column' }}>
+    <Box style={{ height: 72, background: '#1E4FA8', flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', padding: '0 40px' }}>
+      <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 16 }}>
+        <Box style={{ background: '#FFFFFF', borderRadius: 4, padding: '4px 12px' }}><Text style={{ fontSize: 16, color: '#1E4FA8', fontWeight: 'bold' }}>04</Text></Box>
+        <Text style={{ fontSize: 26, color: '#FFFFFF', fontWeight: 'bold' }}>创新性与独特视角 — 两个创新点</Text>
+      </Box>
+      <Text style={{ fontSize: 14, color: '#C7D8F0' }}>流程整合 × 答案确定性工程</Text>
+    </Box>
+    <Box style={{ flex: 1, padding: '18px 40px', flexDirection: 'column', gap: 14 }}>
+      <Box style={{ flexDirection: 'row', gap: 14, flex: 1 }}>
+        <Box style={{ flex: 1, background: '#F7F9FC', border: '1px solid #D6DCE5', borderRadius: 8, padding: '20px 24px', flexDirection: 'column', gap: 12 }}>
+          <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+            <Text style={{ fontSize: 48, fontWeight: 'bold', color: '#3D7BD9' }}>01</Text>
+            <Text style={{ fontSize: 24, fontWeight: 'bold', color: '#0E3F8C', flex: 1 }}>学习流程整合：同一账号串联六个入口</Text>
+          </Box>
+          <Text style={{ fontSize: 16, color: '#1A2230', lineHeight: 1.65 }}>对话、知识卡、练习、错题、打卡与学习计划不再是孤立入口：提问记录成为定制出题依据，错题成为复习线索，计划参考实际记录提示优先巩固的主题。</Text>
+          <Box style={{ flexDirection: 'row', gap: 6, alignItems: 'center' }}>
+            {['问', '懂', '练', '记', '回'].map((s, i) => (
+              <Box key={i} style={{ flex: 1, flexDirection: 'row', alignItems: 'center', gap: 6 }}>
+                <Box style={{ flex: 1, height: 58, background: '#1E4FA8', borderRadius: 8, alignItems: 'center', justifyContent: 'center' }}><Text style={{ fontSize: 25, color: '#FFFFFF', fontWeight: 'bold' }}>{s}</Text></Box>
+                {i < 4 && <Text style={{ fontSize: 18, color: '#3D7BD9', fontWeight: 'bold' }}>→</Text>}
+              </Box>
+            ))}
+          </Box>
+          <Box style={{ background: '#FFFFFF', border: '1px solid #D6DCE5', borderRadius: 6, padding: '10px 14px', flexDirection: 'column', gap: 5 }}>
+            <Text style={{ fontSize: 14, color: '#1A2230', lineHeight: 1.5 }}>问这一步 → 追问建议 → 错题本 → 学习计划
+              <br />学生下次回来，可以找到上次的问题、自己的选择和解折，再决定下一步。</Text>
+          </Box>
+          <Text style={{ fontSize: 15, color: '#0E3F8C', fontWeight: 'bold', lineHeight: 1.5 }}>优势：相比无状态问答机器人，学习过程可继续、可追踪；创新在流程整合，而非宣称新的数学算法。</Text>
+        </Box>
+        <Box style={{ flex: 1, background: '#F0F5FC', border: '1px solid #D6DCE5', borderRadius: 8, padding: '20px 24px', flexDirection: 'column', gap: 12 }}>
+          <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+            <Text style={{ fontSize: 48, fontWeight: 'bold', color: '#3D7BD9' }}>02</Text>
+            <Text style={{ fontSize: 24, fontWeight: 'bold', color: '#0E3F8C', flex: 1 }}>答案确定性工程：多重闸门交叉验证</Text>
+          </Box>
+          <Text style={{ fontSize: 16, color: '#1A2230', lineHeight: 1.65 }}>不轻信模型自评，把「参考答案是否可信」拆成三个相互独立的检查：程序数值核算、模型逐项证伪、独立评级定档。任何一道闸门失败都有明确处置。</Text>
+          <Box style={{ flexDirection: 'column', gap: 8 }}>
+            {[['数值核算', '独立程序算出值，wrong / broken 判退'], ['逐项证伪', '对每个选项给反例；唯一成立才作答案'], ['独立评级', 'temperature 0、不给自评分，按结构重新定档']].map((r, i) => (
+              <Box key={i} style={{ flexDirection: 'row', alignItems: 'center', gap: 10, background: '#FFFFFF', border: '1px solid #D6DCE5', borderRadius: 6, padding: '9px 12px' }}>
+                <Box style={{ width: 88, background: '#1E4FA8', borderRadius: 4, padding: '5px 0', alignItems: 'center' }}><Text style={{ fontSize: 14, color: '#FFFFFF', fontWeight: 'bold' }}>{r[0]}</Text></Box>
+                <Text style={{ fontSize: 13, color: '#1A2230', flex: 1, lineHeight: 1.4 }}>{r[1]}</Text>
+              </Box>
+            ))}
+          </Box>
+          <Box style={{ background: '#0E3F8C', borderRadius: 6, padding: '10px 14px' }}>
+            <Text style={{ fontSize: 14, color: '#FFFFFF', lineHeight: 1.5 }}>优势：把生成式 AI 从「会给答案」推进到「知道何时不能交付答案」。这是教学质量可信的工程基础。</Text>
+          </Box>
+        </Box>
+      </Box>
+      <Box style={{ height: 52, background: '#FFFFFF', border: '1px solid #D6DCE5', borderRadius: 8, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', padding: '0 20px' }}>
+        <Text style={{ fontSize: 16, color: '#0E3F8C', fontWeight: 'bold' }}>共同创新逻辑：一个负责「学习不断线」，一个负责「答案不失信」</Text>
+      </Box>
+    </Box>
+    <Box style={{ height: 40, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', padding: '0 40px', borderTop: '1px solid #E5E7EB' }}>
+      <Text style={{ fontSize: 14, color: '#8B97A8' }}>知序 · 高数学习室（高数教学 Agent）作品报告</Text>
+      <Text style={{ fontSize: 14, color: '#1E4FA8', fontWeight: 'bold' }}>13 / 22</Text>
+    </Box>
+  </Box>
+</Slide>
